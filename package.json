@@ -1,0 +1,40 @@
+{
+  "name": "marketlink-frontend",
+  "version": "1.0.0",
+  "description": "MarketLink connects small retailers (provision shops, mini-marts, cosmetics sellers, pharmacies) with wholesalers and distributors. Retailers search products, compare wholesale prices and stock, and place restock orders for pickup or delivery. Wholesalers list products, keep prices and stock current, and manage incoming orders.",
+  "homepage": "https://github.com/marketlink-cohort9-g5/marketlink-frontend#readme",
+  "bugs": {
+    "url": "https://github.com/marketlink-cohort9-g5/marketlink-frontend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marketlink-cohort9-g5/marketlink-frontend.git"
+  },
+  "license": "ISC",
+  "author": "Abdulsalam",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "tailwindcss -i ./src/input.css -o ./src/output.css -w"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "detect-libc": "^2.1.2",
+    "enhanced-resolve": "^5.27.0",
+    "graceful-fs": "^4.2.12",
+    "is-extglob": "^2.1.1",
+    "is-glob": "^4.0.3",
+    "jiti": "^2.7.0",
+    "lightningcss": "^1.33.0",
+    "lightningcss-win32-x64-msvc": "^1.33.0",
+    "magic-string": "^1.4.5",
+    "mri": "^1.2.0",
+    "node-addon-api": "^7.1.1",
+    "picocolors": "^1.1.1",
+    "picomatch": "^4.0.7",
+    "source-map-js": "^1.2.4",
+    "tailwindcss": "^4.3.5",
+    "tapable": "^2.3.4"
+  }
+}
