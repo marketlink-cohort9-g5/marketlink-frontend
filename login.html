@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketLink — Choose Your Account</title>
+  <link rel="stylesheet" href="src/output.css" />
+</head>
+<body class="font-inter bg-white text-[#111827] min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-white w-full border-b border-gray-100">
+    <div class="max-w-360 mx-auto h-16 sm:h-20 px-3 sm:px-6 md:px-16 flex justify-between items-center gap-2">
+      <a href="index.html" class="shrink-0">
+        <img 
+          src="assets/Gemini_Generated_Image_vjnlfivjnlfivjnl 2.png" 
+          alt="MarketLink Logo" 
+          class="h-7 sm:h-12 w-auto object-contain" 
+        />
+      </a>
+
+      <div class="flex items-center gap-2.5 sm:gap-6 shrink-0">
+        <a href="login.html" class="text-[#111827] font-semibold text-xs sm:text-base hover:text-[#1D4ED8] whitespace-nowrap">
+          Log in
+        </a>
+        <a href="role-selection.html" class="bg-[#F59E0B] hover:bg-[#D97706] text-white font-semibold text-xs sm:text-base px-2.5 py-2 sm:px-6 sm:py-3 rounded-lg transition whitespace-nowrap">
+          Create Account
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-360 mx-auto w-full px-6 md:px-16 py-10 md:py-14 flex-1 flex flex-col items-center justify-center">
+    
+    <!-- Title & Subtitle -->
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h1 class="text-2xl sm:text-4xl font-bold text-[#111827] tracking-tight">
+        How will you use MarketLink?
+      </h1>
+      <p class="mt-2 text-sm sm:text-base font-medium text-[#475569]">
+        Choose your account to get started
+      </p>
+    </div>
+
+    <!-- Retailer & Wholesaler Cards -->
+    <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
+      
+      <!-- Retailer Card -->
+      <div 
+        id="card-retailer"
+        onclick="selectRole('retailer')"
+        class="role-card group cursor-pointer rounded-2xl p-3 border-2 border-transparent hover:border-[#1D4ED8] transition-all duration-200 flex flex-col"
+      >
+        <div class="w-full h-56 sm:h-64 rounded-xl overflow-hidden bg-gray-100">
+          <img 
+            src="assets/Retailer1.png" 
+            alt="Retailer in shop" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+        </div>
+        <div class="mt-4 px-1">
+          <h2 class="text-xl sm:text-2xl font-bold text-[#111827] text-center">
+            Retailer
+          </h2>
+          <p class="mt-1.5 text-sm text-[#475569] leading-relaxed">
+            Buy products from trusted wholesalers at competitive prices.
+          </p>
+        </div>
+      </div>
+
+      <!-- Wholesaler Card -->
+      <div 
+        id="card-wholesaler"
+        onclick="selectRole('wholesaler')"
+        class="role-card group cursor-pointer rounded-2xl p-3 border-2 border-transparent hover:border-[#1D4ED8] transition-all duration-200 flex flex-col"
+      >
+        <div class="w-full h-56 sm:h-64 rounded-xl overflow-hidden bg-gray-100">
+          <img 
+            src="assets/Retailer2.png" 
+            alt="Wholesaler in warehouse" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+        </div>
+        <div class="mt-4 px-1">
+          <h2 class="text-xl sm:text-2xl font-bold text-[#111827] text-center">
+            Wholesaler
+          </h2>
+          <p class="mt-1.5 text-sm text-[#475569] leading-relaxed">
+            Sell your products and receive orders from retailers.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Continue Button & Login Prompt -->
+    <div class="mt-10 sm:mt-12 flex flex-col items-center w-full max-w-xs">
+      <button 
+        id="continue-btn"
+        onclick="handleContinue()"
+        class="w-full bg-[#F59E0B] hover:bg-[#D97706] text-white font-semibold text-base sm:text-lg py-3 px-8 rounded-lg shadow-sm transition cursor-pointer"
+      >
+        Continue
+      </button>
+
+      <p class="mt-4 text-sm text-[#475569] font-medium">
+        Already registered? 
+        <a href="login.html" class="text-[#1D4ED8] hover:underline font-semibold ml-1">
+          Log in
+        </a>
+      </p>
+    </div>
+
+  </main>
+
+  <script>
+    let selectedRole = null;
+
+    function selectRole(role) {
+      selectedRole = role;
+      document.querySelectorAll('.role-card').forEach(card => {
+        card.classList.remove('border-[#1D4ED8]', 'bg-blue-50/40');
+        card.classList.add('border-transparent');
+      });
+
+      const activeCard = document.getElementById(`card-${role}`);
+      activeCard.classList.remove('border-transparent');
+      activeCard.classList.add('border-[#1D4ED8]', 'bg-blue-50/40');
+    }
+
+    function handleContinue() {
+      if (!selectedRole) {
+        alert('Please select either Retailer or Wholesaler to continue.');
+        return;
+      }
+      window.location.href = selectedRole === 'retailer' 
+        ? 'register-retailer.html' 
+        : 'register-wholesaler.html';
+    }
+  </script>
+
+</body>
+</html>
