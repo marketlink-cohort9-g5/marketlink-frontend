@@ -47,62 +47,68 @@
     <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
       
       <!-- Retailer Card -->
-      <div 
-        id="card-retailer"
-        onclick="selectRole('retailer')"
-        class="role-card group cursor-pointer rounded-2xl p-3 border-2 border-transparent hover:border-[#1D4ED8] transition-all duration-200 flex flex-col"
-      >
-        <div class="w-full h-56 sm:h-64 rounded-xl overflow-hidden bg-gray-100">
-          <img 
-            src="assets/Retailer1.png" 
-            alt="Retailer in shop" 
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-          />
-        </div>
-        <div class="mt-4 px-1">
-          <h2 class="text-xl sm:text-2xl font-bold text-[#111827] text-center">
-            Retailer
-          </h2>
-          <p class="mt-1.5 text-sm text-[#475569] leading-relaxed">
-            Buy products from trusted wholesalers at competitive prices.
-          </p>
-        </div>
-      </div>
+   <div 
+     id="card-retailer"
+     onclick="selectRole('retailer')"
+     class="role-card group cursor-pointer flex flex-col"
+   >
+     <div 
+       id="img-wrap-retailer"
+       class="role-img-wrap w-full h-56 sm:h-64 rounded-2xl overflow-hidden bg-gray-100 border-4 border-transparent group-hover:border-[#1D4ED8]/50 transition-all duration-200"
+     >
+       <img 
+         src="assets/Retailer1.png" 
+         alt="Retailer in shop" 
+         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+       />
+     </div>
+     <div class="mt-4 px-1">
+       <h2 class="text-xl sm:text-2xl font-bold text-[#111827] text-center">
+         Retailer
+       </h2>
+       <p class="mt-1.5 text-sm text-[#475569] leading-relaxed">
+         Buy products from trusted wholesalers at competitive prices.
+       </p>
+     </div>
+   </div>
 
-      <!-- Wholesaler Card -->
-      <div 
-        id="card-wholesaler"
-        onclick="selectRole('wholesaler')"
-        class="role-card group cursor-pointer rounded-2xl p-3 border-2 border-transparent hover:border-[#1D4ED8] transition-all duration-200 flex flex-col"
-      >
-        <div class="w-full h-56 sm:h-64 rounded-xl overflow-hidden bg-gray-100">
-          <img 
-            src="assets/Retailer2.png" 
-            alt="Wholesaler in warehouse" 
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-          />
-        </div>
-        <div class="mt-4 px-1">
-          <h2 class="text-xl sm:text-2xl font-bold text-[#111827] text-center">
-            Wholesaler
-          </h2>
-          <p class="mt-1.5 text-sm text-[#475569] leading-relaxed">
-            Sell your products and receive orders from retailers.
-          </p>
-        </div>
-      </div>
+   <!-- Wholesaler Card -->
+   <div 
+     id="card-wholesaler"
+     onclick="selectRole('wholesaler')"
+     class="role-card group cursor-pointer flex flex-col"
+   >
+     <div 
+       id="img-wrap-wholesaler"
+       class="role-img-wrap w-full h-56 sm:h-64 rounded-2xl overflow-hidden bg-gray-100 border-4 border-transparent group-hover:border-[#1D4ED8]/50 transition-all duration-200"
+     >
+       <img 
+         src="assets/Retailer2.png" 
+         alt="Wholesaler in warehouse" 
+         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+       />
+     </div>
+     <div class="mt-4 px-1">
+       <h2 class="text-xl sm:text-2xl font-bold text-[#111827] text-center">
+         Wholesaler
+       </h2>
+       <p class="mt-1.5 text-sm text-[#475569] leading-relaxed">
+         Sell your products and receive orders from retailers.
+       </p>
+     </div>
+   </div>
 
     </div>
 
     <!-- Continue Button & Login Prompt -->
-    <div class="mt-10 sm:mt-12 flex flex-col items-center w-full max-w-xs">
-      <button 
-        id="continue-btn"
-        onclick="handleContinue()"
-        class="w-full bg-[#F59E0B] hover:bg-[#D97706] text-white font-semibold text-base sm:text-lg py-3 px-8 rounded-lg shadow-sm transition cursor-pointer"
-      >
-        Continue
-      </button>
+   <div class="mt-10 sm:mt-12 flex flex-col items-center w-full max-w-sm">
+   <button 
+     id="continue-btn"
+     onclick="handleContinue()"
+     class="w-full bg-[#F59E0B] hover:bg-[#D97706] text-white font-semibold text-base sm:text-lg py-3.5 px-8 rounded-lg shadow-sm transition cursor-pointer"
+   >
+     Continue
+   </button>
 
       <p class="mt-4 text-sm text-[#475569] font-medium">
         Already registered? 
@@ -115,30 +121,39 @@
   </main>
 
   <script>
-    let selectedRole = null;
+  let selectedRole = null;
 
-    function selectRole(role) {
-      selectedRole = role;
-      document.querySelectorAll('.role-card').forEach(card => {
-        card.classList.remove('border-[#1D4ED8]', 'bg-blue-50/40');
-        card.classList.add('border-transparent');
-      });
+  function selectRole(role) {
+    selectedRole = role;
 
-      const activeCard = document.getElementById(`card-${role}`);
-      activeCard.classList.remove('border-transparent');
-      activeCard.classList.add('border-[#1D4ED8]', 'bg-blue-50/40');
+    // Reset image borders
+    document.querySelectorAll('.role-img-wrap').forEach(wrap => {
+      wrap.classList.remove('border-[#1D4ED8]');
+      wrap.classList.add('border-transparent');
+    });
+
+    // Highlight selected image border
+    const activeImgWrap = document.getElementById(`img-wrap-${role}`);
+    activeImgWrap.classList.remove('border-transparent');
+    activeImgWrap.classList.add('border-[#1D4ED8]');
+
+    // Update Continue button label
+    const continueBtn = document.getElementById('continue-btn');
+    continueBtn.textContent = role === 'retailer' 
+      ? 'Continue as a Retailer' 
+      : 'Continue as a Wholesaler';
+  }
+
+  function handleContinue() {
+    if (!selectedRole) {
+      alert('Please select either Retailer or Wholesaler to continue.');
+      return;
     }
-
-    function handleContinue() {
-      if (!selectedRole) {
-        alert('Please select either Retailer or Wholesaler to continue.');
-        return;
-      }
-      window.location.href = selectedRole === 'retailer' 
-        ? 'register-retailer.html' 
-        : 'register-wholesaler.html';
-    }
-  </script>
+    window.location.href = selectedRole === 'retailer' 
+      ? 'register-retailer.html' 
+      : 'register-wholesaler.html';
+  }
+</script>
 
 </body>
 </html>
