@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Create Your Account | MarketLink</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="min-h-screen bg-slate-100 font-sans text-slate-800 antialiased">
+  <div class="mx-auto flex min-h-screen max-w-[1440px] flex-col bg-white">
+    <!-- Header -->
+    <header class="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6">
+      <a class="flex items-center gap-1.5 no-underline" href="#" aria-label="MarketLink home">
+        <span class="grid h-[22px] w-[22px] place-items-center rounded-md bg-brand text-white" aria-hidden="true">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none"><path d="M3 12.5V4l5 5.5L13 4v8.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="leading-none">
+          <span class="block text-[15px] font-extrabold tracking-tight text-brand">MarketLink</span>
+          <span class="block text-[5.5px] font-semibold text-slate-900">Connecting retailers to wholesalers</span>
+        </span>
+      </a>
+      <nav class="flex items-center gap-3 sm:gap-6" aria-label="Account">
+        <a class="text-sm font-semibold text-slate-900 hover:text-brand" href="#login">Log in</a>
+        <a class="btn-accent h-[30px] sm:px-[14px]" href="#signup-form">Create Account</a>
+      </nav>
+    </header>
+
+    <main class="grid flex-1 content-start gap-6 md:content-stretch px-4 py-6 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:gap-10 md:pb-0 md:pl-11 md:pr-7 md:pt-6">
+      <!-- Benefits -->
+      <aside class="order-2 md:order-1 md:mt-[72px]" aria-labelledby="benefits-title">
+        <div class="max-w-[292px] rounded-lg bg-brand-soft px-4 py-4 max-md:mx-auto max-md:max-w-xl">
+          <h2 class="max-w-[190px] text-sm font-semibold leading-snug text-slate-900 max-md:max-w-none" id="benefits-title">Grow your wholesale business with Marketlink</h2>
+          <ul class="mt-4 space-y-3.5 text-[13px] leading-[1.15] text-slate-500" id="benefits-list">
+            <li><span class="benefit-lead">Reach more retailers.</span> Showcase your products and connect with retailers looking for reliable suppliers.</li>
+            <li><span class="benefit-lead">Manage orders easily.</span> Receive retailer orders in one place and choose pickup or delivery options.</li>
+            <li><span class="benefit-lead">Grow your sales.</span> Keep track of your products, stock and orders while building lasting relationships with retailers.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Sign-up form -->
+      <section class="order-1 rounded-t-lg bg-slate-50 px-4 pb-8 pt-10 sm:px-[18px] md:order-2" aria-labelledby="form-title">
+        <div class="mx-auto max-w-[368px] md:mx-0">
+          <div class="h-1 w-full max-w-[212px] overflow-hidden rounded-full" role="progressbar" aria-label="Sign-up progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+            <span class="block h-full w-1/4 rounded-full bg-brand transition-[width] duration-300" id="progress-bar"></span>
+          </div>
+          <p class="mt-2.5 text-[11px] text-slate-500" id="step-label">Step 1 of 4</p>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <h1 class="text-xl font-semibold tracking-wide text-slate-900" id="form-title">Create Your Account</h1>
+            <div class="relative">
+              <button class="rounded-full bg-brand-soft px-2.5 py-1 text-[13px] font-semibold text-slate-900" id="type-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="type-menu">
+                <span id="type-label">Wholesaler</span>. <span class="text-green-700">Change</span>
+              </button>
+              <ul class="absolute right-0 top-full z-10 mt-1 hidden w-40 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 text-sm shadow-lg" id="type-menu" role="listbox" aria-label="Account type">
+                <li class="cursor-pointer px-3 py-2 hover:bg-brand-soft aria-selected:font-semibold aria-selected:text-brand" role="option" data-type="wholesaler" tabindex="-1" aria-selected="true">Wholesaler</li>
+                <li class="cursor-pointer px-3 py-2 hover:bg-brand-soft aria-selected:font-semibold aria-selected:text-brand" role="option" data-type="retailer" tabindex="-1" aria-selected="false">Retailer</li>
+              </ul>
+            </div>
+          </div>
+
+          <form class="mt-3" id="signup-form" novalidate>
+            <input type="hidden" name="accountType" value="wholesaler">
+
+            <div>
+              <label class="field-label" for="full-name">Full Name</label>
+              <input class="field-input" id="full-name" name="fullName" autocomplete="name" placeholder="Enter your name" required minlength="2" aria-describedby="full-name-error">
+              <p class="field-error" id="full-name-error"></p>
+            </div>
+
+            <div>
+              <label class="field-label" for="email">Email</label>
+              <input class="field-input" id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required aria-describedby="email-error">
+              <p class="field-error" id="email-error"></p>
+            </div>
+
+            <div>
+              <label class="field-label" for="phone">Phone Number</label>
+              <input class="field-input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Enter your phone number" required aria-describedby="phone-error">
+              <p class="field-error" id="phone-error"></p>
+            </div>
+
+            <div>
+              <label class="field-label" for="pin">Create a Pin</label>
+              <div class="relative">
+                <input class="field-input pr-14" id="pin" name="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" placeholder="Enter your 4-digit pin" required aria-describedby="pin-error">
+                <button class="pin-toggle absolute inset-y-0 right-2 my-auto h-7 rounded px-2 text-xs font-semibold text-brand hover:bg-brand-soft" type="button" data-target="pin" aria-label="Show pin">Show</button>
+              </div>
+              <p class="field-error" id="pin-error"></p>
+            </div>
+
+            <div>
+              <label class="field-label" for="confirm-pin">Confirm your Pin</label>
+              <div class="relative">
+                <input class="field-input pr-14" id="confirm-pin" name="confirmPin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" placeholder="Re-enter your 4-digit pin" required aria-describedby="confirm-pin-error">
+                <button class="pin-toggle absolute inset-y-0 right-2 my-auto h-7 rounded px-2 text-xs font-semibold text-brand hover:bg-brand-soft" type="button" data-target="confirm-pin" aria-label="Show pin">Show</button>
+              </div>
+              <p class="field-error" id="confirm-pin-error"></p>
+            </div>
+
+            <button class="btn-accent mt-3 h-10 w-full" type="submit" id="continue-button">Continue</button>
+            <p class="mt-4 text-center text-xs text-slate-500">Already have an account? <a class="font-semibold text-brand hover:underline" href="#login">Log in</a></p>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="pointer-events-none fixed bottom-4 right-4 z-50 max-w-[min(360px,calc(100vw-2rem))] translate-y-3 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 opacity-0 shadow-lg transition duration-200 data-[show=true]:pointer-events-auto data-[show=true]:translate-y-0 data-[show=true]:opacity-100" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "marketlink-frontend",
+  "private": true,
+  "scripts": {
+    "build": "npm run build:catalogue && npm run build:verified && npm run build:account",
+    "build:catalogue": "tailwindcss -i ./catalogue/tailwind.css -o ./catalogue/styles.css --config ./catalogue/tailwind.config.js --minify",
+    "build:verified": "tailwindcss -i ./verified-wholesaler/tailwind.css -o ./verified-wholesaler/styles.css --config ./verified-wholesaler/tailwind.config.js --minify",
+    "watch:catalogue": "tailwindcss -i ./catalogue/tailwind.css -o ./catalogue/styles.css --config ./catalogue/tailwind.config.js --watch",
+    "watch:verified": "tailwindcss -i ./verified-wholesaler/tailwind.css -o ./verified-wholesaler/styles.css --config ./verified-wholesaler/tailwind.config.js --watch",
+    "build:account": "tailwindcss -i \"./account type/tailwind.css\" -o \"./account type/styles.css\" --config \"./account type/tailwind.config.js\" --minify",
+    "watch:account": "tailwindcss -i \"./account type/tailwind.css\" -o \"./account type/styles.css\" --config \"./account type/tailwind.config.js\" --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
