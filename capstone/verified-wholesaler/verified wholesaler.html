@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>MarketLink | Add your products</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="min-h-screen min-w-[320px] leading-[normal] bg-gray-100 font-[Arial,Helvetica,sans-serif] text-[#14171c] antialiased">
+  <svg class="hidden" aria-hidden="tirue">
+    <symbol id="icon-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="mx-auto min-h-screen w-full max-w-[1160px] bg-white shadow-[0_1px_14px_rgb(18_38_63/5%)]">
+    <header class="flex h-[66px] items-center justify-between border-b border-[#edf0f5] px-[30px] max-[680px]:h-12 max-[680px]:px-[11px] min-[681px]:max-[900px]:h-14 min-[681px]:max-[900px]:px-5">
+      <a class="inline-flex items-center gap-[7px] text-[15px] font-bold tracking-[-.4px] text-brand no-underline max-[680px]:gap-1 max-[680px]:text-[9px] max-[680px]:tracking-[-.2px]" href="#" aria-label="MarketLink home">
+        <span class="grid h-[25px] w-[25px] place-items-center rounded-[7px] bg-brand text-white max-[680px]:h-[15px] max-[680px]:w-[15px] max-[680px]:rounded-[3px]" aria-hidden="true">
+          <svg class="h-4 w-4 max-[680px]:h-2.5 max-[680px]:w-2.5" viewBox="0 0 24 24" fill="none"><path d="M4 6.5h16v13H4zM7 6.5l1-3h8l1 3M8 11v4m4-4v4m4-4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>MarketLink</span>
+      </a>
+      <nav class="flex h-full items-center gap-[29px] max-[680px]:gap-[clamp(8px,2.4vw,14px)] max-[380px]:gap-[7px] min-[681px]:max-[900px]:gap-5" aria-label="Main navigation">
+        <a class="nav-link" href="../catalogue/catalogue.html">Dashboard</a>
+        <a class="nav-link" href="#products" aria-current="page">Products</a>
+        <a class="nav-link" href="#orders">Orders</a>
+        <a class="nav-link inline-flex items-center gap-[7px] max-[680px]:gap-[3px]" href="#account">
+          <svg class="h-[15px] w-[15px] max-[680px]:h-2.5 max-[680px]:w-2.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm0 1.6c-3.3 0-6 1.7-6 3.8v1.1h12v-1.1c0-2.1-2.7-3.8-6-3.8Z"/></svg>
+          <span>My Account</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="px-[30px] pb-[60px] pt-[27px] max-[680px]:px-[11px] max-[680px]:pb-10 max-[680px]:pt-2.5 min-[681px]:max-[900px]:px-5 min-[681px]:max-[900px]:pb-12 min-[681px]:max-[900px]:pt-5">
+      <section class="flex min-h-[132px] items-center gap-6 rounded-xl bg-brand-soft px-[30px] py-6 max-[680px]:min-h-[65px] max-[680px]:gap-2.5 max-[680px]:rounded-[7px] max-[680px]:px-3 max-[680px]:py-2.5" aria-labelledby="verified-title">
+        <span class="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-brand text-white max-[680px]:h-[31px] max-[680px]:w-[31px]" aria-hidden="true">
+          <svg class="h-[34px] w-[34px] max-[680px]:h-[19px] max-[680px]:w-[19px]" viewBox="0 0 32 32" fill="none"><path d="m8 16 5.2 5.2L24.5 10" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div>
+          <h1 class="mb-[7px] text-[22px] font-bold leading-tight max-[680px]:mb-[3px] max-[680px]:text-[11px]" id="verified-title">Congratulations! You're Verified!</h1>
+          <p class="text-[13px] leading-[1.55] text-[#3f4a5a] max-[680px]:text-[7px] max-[680px]:leading-[1.35]">Your wholesaler account has been successfully approved.<br> You can now start selling to retailers on Marketlink.</p>
+          <span class="mt-2.5 inline-flex items-center gap-1.5 rounded-[20px] bg-white px-2.5 py-[5px] text-[10px] font-semibold text-[#354052] max-[680px]:mt-1 max-[680px]:gap-[3px] max-[680px]:px-[5px] max-[680px]:py-0.5 max-[680px]:text-[6px]">
+            <svg class="h-3.5 w-3.5 text-brand max-[680px]:h-[9px] max-[680px]:w-[9px]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="m5.8 10.1 2.7 2.7 5.8-6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Verified Wholesaler
+          </span>
+        </div>
+      </section>
+
+      <section class="mt-[25px] max-[680px]:mt-[9px]" aria-labelledby="categories-title">
+        <h2 class="section-heading" id="categories-title">Start Adding Your Products</h2>
+        <p class="section-intro">Choose a category to start showcasing your products to retailers.</p>
+        <div class="grid grid-cols-3 gap-x-6 gap-y-5 max-[680px]:gap-x-[15px] max-[680px]:gap-y-3 max-[380px]:gap-x-2.5">
+          <button class="category-card group" type="button" data-category="Beverages" aria-pressed="false">
+            <span class="category-media"><img class="category-image" src="assets/categories/beverages.jpg" alt="Colorful drinks and bottles" loading="lazy" decoding="async"><span class="category-arrow" aria-hidden="true"><svg class="h-3.5 w-3.5 max-[680px]:h-[9px] max-[680px]:w-[9px]"><use href="#icon-arrow"/></svg></span></span>
+            <span class="category-name">Beverages</span><span class="category-description">Milk, soft drinks, yoghurts and bottled water.</span>
+          </button>
+          <button class="category-card group" type="button" data-category="Detergent" aria-pressed="false">
+            <span class="category-media"><img class="category-image" src="assets/categories/detergent.jpg" alt="Household cleaning products" loading="lazy" decoding="async"><span class="category-arrow" aria-hidden="true"><svg class="h-3.5 w-3.5 max-[680px]:h-[9px] max-[680px]:w-[9px]"><use href="#icon-arrow"/></svg></span></span>
+            <span class="category-name">Detergent</span><span class="category-description">Washing powders, detergents and cleaning supplies.</span>
+          </button>
+          <button class="category-card group" type="button" data-category="Grains &amp; Rice" aria-pressed="false">
+            <span class="category-media"><img class="category-image" src="assets/categories/grains-rice.jpg" alt="Rice grains" loading="lazy" decoding="async"><span class="category-arrow" aria-hidden="true"><svg class="h-3.5 w-3.5 max-[680px]:h-[9px] max-[680px]:w-[9px]"><use href="#icon-arrow"/></svg></span></span>
+            <span class="category-name">Grains &amp; Rice</span><span class="category-description">Rice, beans and other essential grains.</span>
+          </button>
+          <button class="category-card group" type="button" data-category="Noodles" aria-pressed="false">
+            <span class="category-media"><img class="category-image" src="assets/categories/noodles.jpg" alt="A bowl of noodles" loading="lazy" decoding="async"><span class="category-arrow" aria-hidden="true"><svg class="h-3.5 w-3.5 max-[680px]:h-[9px] max-[680px]:w-[9px]"><use href="#icon-arrow"/></svg></span></span>
+            <span class="category-name">Noodles</span><span class="category-description">Instant noodles and pasta.</span>
+          </button>
+          <button class="category-card group" type="button" data-category="Cereals" aria-pressed="false">
+            <span class="category-media"><img class="category-image" src="assets/categories/cereals.jpg" alt="Breakfast cereal and grains" loading="lazy" decoding="async"><span class="category-arrow" aria-hidden="true"><svg class="h-3.5 w-3.5 max-[680px]:h-[9px] max-[680px]:w-[9px]"><use href="#icon-arrow"/></svg></span></span>
+            <span class="category-name">Cereals</span><span class="category-description">Breakfast cereals, oats, cornflakes.</span>
+          </button>
+          <button class="category-card group" type="button" data-category="Baby Care" aria-pressed="false">
+            <span class="category-media"><img class="category-image" src="assets/categories/baby-care.jpg" alt="Baby care products" loading="lazy" decoding="async"><span class="category-arrow" aria-hidden="true"><svg class="h-3.5 w-3.5 max-[680px]:h-[9px] max-[680px]:w-[9px]"><use href="#icon-arrow"/></svg></span></span>
+            <span class="category-name">Baby Care</span><span class="category-description">Baby diapers, wipes and baby toiletries.</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="mt-[27px] border-t-2 border-[#7295ff] pt-[23px] max-[680px]:mt-2.5 max-[680px]:border-t max-[680px]:pt-[9px]" id="products" aria-labelledby="products-title">
+        <h2 class="section-heading" id="products-title">Your Products</h2>
+        <p class="section-intro">Start adding products to your store so retailers can discover and order from you.</p>
+        <form class="mx-auto max-w-[1010px] rounded-xl border border-[#8eacff] bg-brand-soft px-6 py-[22px] max-[680px]:rounded-[5px] max-[680px]:px-[5px] max-[680px]:py-2" id="product-form">
+          <div class="grid grid-cols-2 gap-x-12 gap-y-4 max-[680px]:gap-x-[22px] max-[680px]:gap-y-[7px] max-[380px]:gap-x-3">
+            <div class="min-w-0">
+              <label class="form-label" for="product-name">Product Name</label>
+              <input class="form-input" id="product-name" name="productName" placeholder="Enter product name" required>
+            </div>
+            <div class="min-w-0">
+              <label class="form-label" for="category">Category</label>
+              <select class="form-select" id="category" name="category" required>
+                <option value="" selected disabled>Select product category</option>
+                <option>Beverages</option><option>Detergent</option><option>Grains &amp; Rice</option>
+                <option>Noodles</option><option>Cereals</option><option>Baby Care</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label class="form-label" for="brand">Brand</label>
+              <input class="form-input" id="brand" name="brand" placeholder="Enter brand name" required>
+            </div>
+            <div class="min-w-0">
+              <label class="form-label" for="price">Price</label>
+              <input class="form-input" id="price" name="price" type="number" min="0" step="0.01" placeholder="Enter price (₦)" required>
+            </div>
+            <div class="min-w-0">
+              <label class="form-label" for="minimum-quantity">Minimum Order Quantity</label>
+              <input class="form-input" id="minimum-quantity" name="minimumQuantity" type="number" min="1" step="1" placeholder="E.g. 5 cartons" required>
+            </div>
+            <div class="min-w-0">
+              <label class="form-label" for="stock">Available Stock</label>
+              <input class="form-input" id="stock" name="stock" type="number" min="0" step="1" placeholder="Enter available quantity" required>
+            </div>
+            <div class="min-w-0">
+              <label class="form-label" for="unit">Unit</label>
+              <select class="form-select" id="unit" name="unit" required>
+                <option value="" selected disabled>Select unit</option>
+                <option>Carton</option><option>Piece</option><option>Pack</option>
+              </select>
+            </div>
+            <div class="col-span-full min-w-0 max-w-[calc(50%-24px)] max-[680px]:max-w-[calc(50%-11px)] max-[380px]:max-w-[calc(50%-6px)]">
+              <label class="form-label" for="availability">Product Availability</label>
+              <select class="form-select" id="availability" name="availability" required>
+                <option value="" selected disabled>Select availability</option>
+                <option>In Stock</option><option>Out of Stock</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-[22px] flex items-center gap-3 max-[680px]:mt-2.5 max-[680px]:gap-[7px]">
+            <button class="btn-primary" type="submit">Publish Product</button>
+            <button class="btn-secondary" type="button" id="save-draft">Save Draft</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <div class="toast data-[show=true]:pointer-events-auto data-[show=true]:translate-y-0 data-[show=true]:opacity-100" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
