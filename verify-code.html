@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketLink — Enter Verification Code</title>
+  <link rel="stylesheet" href="src/output.css" />
+</head>
+<body class="font-inter bg-white text-[#111827] min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-white w-full border-b border-gray-100">
+    <div class="max-w-360 mx-auto h-16 sm:h-20 px-3 sm:px-6 md:px-16 flex justify-between items-center gap-2">
+      <a href="index.html" class="shrink-0">
+        <img 
+          src="assets/Gemini_Generated_Image_vjnlfivjnlfivjnl 2.png" 
+          alt="MarketLink Logo" 
+          class="h-7 sm:h-12 w-auto object-contain" 
+        />
+      </a>
+
+      <div class="flex items-center gap-2.5 sm:gap-6 shrink-0">
+        <a href="login.html" class="text-[#111827] font-semibold text-xs sm:text-base hover:text-[#1D4ED8] whitespace-nowrap">
+          Log in
+        </a>
+        <a href="role-selection.html" class="bg-[#F59E0B] hover:bg-[#D97706] text-white font-semibold text-xs sm:text-base px-2.5 py-2 sm:px-6 sm:py-3 rounded-lg transition whitespace-nowrap">
+          Create Account
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Outer Blue-Bordered Card -->
+    <div class="w-full max-w-2xl border border-[#1D4ED8] rounded-xl bg-white px-5 py-7 sm:px-12 sm:py-10">
+      
+      <!-- Step Progress Bars (3 of 4 segments active as shown in Figma) -->
+      <div class="max-w-lg mx-auto mb-6 sm:mb-8">
+        <div class="grid grid-cols-4 gap-3 sm:gap-5">
+          <div class="h-1.5 rounded-full bg-[#1D4ED8]"></div>
+          <div class="h-1.5 rounded-full bg-[#1D4ED8]"></div>
+          <div class="h-1.5 rounded-full bg-[#1D4ED8]"></div>
+          <div class="h-1.5 rounded-full bg-gray-200"></div>
+        </div>
+        <p class="mt-2.5 text-xs sm:text-sm font-medium text-[#475569]">
+          Step 3 of 4
+        </p>
+      </div>
+
+      <!-- Heading & Subtitle -->
+      <div class="text-center max-w-md mx-auto">
+        <h1 class="text-xl sm:text-3xl font-bold text-[#111827]">
+          Enter verification code
+        </h1>
+        <p class="mt-2.5 text-xs sm:text-sm font-semibold text-[#475569] leading-relaxed">
+          We've sent a 6-digit code to your selected email address or phone number. Enter the code below to verify your account.
+        </p>
+      </div>
+
+      <!-- 6-Digit OTP Inputs -->
+      <form id="otp-form" onsubmit="handleVerify(event)" class="mt-8 sm:mt-10 flex flex-col items-center">
+        <div class="flex items-center justify-center gap-2 sm:gap-4">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1"
+            class="otp-input w-10 h-11 sm:w-12 sm:h-12 text-center text-base sm:text-lg font-bold text-[#111827] border border-blue-300 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20 focus:outline-none rounded-md transition" />
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2"
+            class="otp-input w-10 h-11 sm:w-12 sm:h-12 text-center text-base sm:text-lg font-bold text-[#111827] border border-blue-300 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20 focus:outline-none rounded-md transition" />
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3"
+            class="otp-input w-10 h-11 sm:w-12 sm:h-12 text-center text-base sm:text-lg font-bold text-[#111827] border border-blue-300 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20 focus:outline-none rounded-md transition" />
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4"
+            class="otp-input w-10 h-11 sm:w-12 sm:h-12 text-center text-base sm:text-lg font-bold text-[#111827] border border-blue-300 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20 focus:outline-none rounded-md transition" />
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5"
+            class="otp-input w-10 h-11 sm:w-12 sm:h-12 text-center text-base sm:text-lg font-bold text-[#111827] border border-blue-300 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20 focus:outline-none rounded-md transition" />
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6"
+            class="otp-input w-10 h-11 sm:w-12 sm:h-12 text-center text-base sm:text-lg font-bold text-[#111827] border border-blue-300 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20 focus:outline-none rounded-md transition" />
+        </div>
+
+        <!-- Resend Code -->
+        <p class="mt-6 text-xs sm:text-sm font-medium text-gray-400">
+          Didn't receive a code? 
+          <button 
+            type="button" 
+            id="resend-btn"
+            onclick="handleResend()" 
+            class="text-[#1D4ED8] font-bold hover:underline ml-0.5 cursor-pointer"
+          >
+            Resend code
+          </button>
+        </p>
+
+        <!-- Verify & Continue Button -->
+        <button 
+          type="submit"
+          class="mt-7 sm:mt-8 w-full max-w-xs bg-white hover:bg-amber-50 border border-[#F59E0B] text-[#1D4ED8] font-bold text-base sm:text-lg py-3 px-8 rounded-lg transition cursor-pointer"
+        >
+          Verify &amp; Continue
+        </button>
+
+        <!-- Security & Support Notes -->
+        <p class="mt-5 text-xs font-medium text-gray-400 text-center">
+          Your information is safe and secure with MarketLink.
+        </p>
+        <p class="mt-4 text-xs text-[#475569] text-center">
+          Having trouble? 
+          <a href="#" class="text-[#1D4ED8] font-semibold hover:underline ml-0.5">
+            Contact support
+          </a>
+        </p>
+      </form>
+
+    </div>
+  </main>
+
+  <script>
+    const inputs = document.querySelectorAll('.otp-input');
+
+    inputs.forEach((input, index) => {
+      // Allow only numbers and auto-focus next input
+      input.addEventListener('input', (e) => {
+        const val = e.target.value.replace(/\D/g, '');
+        e.target.value = val;
+        if (val && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+      });
+
+      // Move back on Backspace if current box is empty
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+
+      // Support pasting a full 6-digit code
+      input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pasted = (e.clipboardData || window.clipboardData)
+          .getData('text')
+          .replace(/\D/g, '')
+          .slice(0, inputs.length);
+
+        pasted.split('').forEach((char, i) => {
+          if (inputs[i]) inputs[i].value = char;
+        });
+
+        const nextFocus = Math.min(pasted.length, inputs.length - 1);
+        inputs[nextFocus].focus();
+      });
+    });
+
+    function handleVerify(e) {
+      e.preventDefault();
+      const code = Array.from(inputs).map(i => i.value).join('');
+      if (code.length < 6) {
+        alert('Please enter all 6 digits of your verification code.');
+        return;
+      }
+      // Proceeds to the 3rd verification screen (Verified / Success)
+      window.location.href = 'verify-success.html';
+    }
+
+    function handleResend() {
+      const btn = document.getElementById('resend-btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+      let seconds = 30;
+      btn.textContent = `Resend in ${seconds}s`;
+
+      const timer = setInterval(() => {
+        seconds--;
+        if (seconds <= 0) {
+          clearInterval(timer);
+          btn.disabled = false;
+          btn.classList.remove('opacity-50', 'cursor-not-allowed');
+          btn.textContent = 'Resend code';
+        } else {
+          btn.textContent = `Resend in ${seconds}s`;
+        }
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>

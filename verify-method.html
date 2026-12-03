@@ -149,10 +149,7 @@
     }
 
     function handleContinue() {
-      // Redirects to the OTP code entry screen based on chosen method
-      window.location.href = selectedMethod === 'email' 
-        ? 'verify-email-otp.html' 
-        : 'verify-phone-otp.html';
+      window.location.href = `verify-code.html?method=${selectedMethod}`;
     }
   </script>
 
