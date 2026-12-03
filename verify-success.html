@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketLink — Account Verified</title>
+  <link rel="stylesheet" href="src/output.css" />
+</head>
+<body class="font-inter bg-white text-[#111827] min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar (Mobile-Responsive + Matches Abdulsalam's Header) -->
+  <header class="bg-white w-full border-b border-gray-100">
+    <div class="max-w-360 mx-auto h-16 sm:h-20 px-3 sm:px-6 md:px-16 flex justify-between items-center gap-2">
+      <a href="index.html" class="shrink-0">
+        <img 
+          src="assets/Gemini_Generated_Image_vjnlfivjnlfivjnl 2.png" 
+          alt="MarketLink Logo" 
+          class="h-7 sm:h-12 w-auto object-contain" 
+        />
+      </a>
+
+      <div class="flex items-center gap-2.5 sm:gap-6 shrink-0">
+        <a href="login.html" class="text-[#111827] font-semibold text-xs sm:text-base hover:text-[#1D4ED8] whitespace-nowrap">
+          Log in
+        </a>
+        <a href="role-selection.html" class="bg-[#F59E0B] hover:bg-[#D97706] text-white font-semibold text-xs sm:text-base px-2.5 py-2 sm:px-6 sm:py-3 rounded-lg transition whitespace-nowrap">
+          Create Account
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Outer Blue-Bordered Card -->
+    <div class="w-full max-w-2xl border border-[#1D4ED8] rounded-xl bg-white px-5 py-12 sm:px-12 sm:py-20 flex flex-col items-center text-center">
+      
+      <!-- Blue Circle Checkmark Icon -->
+      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#1D4ED8] flex items-center justify-center shadow-sm">
+        <svg 
+          class="w-10 h-10 sm:w-12 sm:h-12 text-white" 
+          viewBox="0 0 24 24" 
+          fill="none" 
+          stroke="currentColor" 
+          stroke-width="3.5" 
+          stroke-linecap="round" 
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <!-- Verified Heading -->
+      <h1 id="verified-heading" class="mt-6 sm:mt-7 text-xl sm:text-3xl font-bold text-[#111827]">
+        Phone Number Verified
+      </h1>
+
+      <!-- Subtitle -->
+      <p id="verified-subtext" class="mt-3 max-w-sm text-xs sm:text-sm font-semibold text-[#475569] leading-relaxed">
+        Your phone number has been successfully verified. Let's continue setting up your business details.
+      </p>
+
+      <!-- Continue to Business Details CTA -->
+      <div class="mt-8 sm:mt-10 w-full max-w-xs sm:max-w-sm">
+        <a 
+          href="business-details.html"
+          class="block w-full bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold text-base sm:text-lg py-3.5 px-6 rounded-lg shadow-sm transition text-center"
+        >
+          Continue to Business Details
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // Adapt copy if the user chose Email on verify-method.html (defaults to Phone Number Verified)
+    const params = new URLSearchParams(window.location.search);
+    const method = params.get('method');
+
+    if (method === 'email') {
+      document.getElementById('verified-heading').textContent = 'Email Address Verified';
+      document.getElementById('verified-subtext').textContent = 
+        "Your email address has been successfully verified. Let's continue setting up your business details.";
+    }
+  </script>
+
+</body>
+</html>
