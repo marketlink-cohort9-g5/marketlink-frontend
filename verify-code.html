@@ -148,15 +148,16 @@
       });
     });
 
-    function handleVerify(e) {
+function handleVerify(e) {
       e.preventDefault();
       const code = Array.from(inputs).map(i => i.value).join('');
       if (code.length < 6) {
         alert('Please enter all 6 digits of your verification code.');
         return;
       }
-      // Proceeds to the 3rd verification screen (Verified / Success)
-      window.location.href = 'verify-success.html';
+      const params = new URLSearchParams(window.location.search);
+      const method = params.get('method') || 'phone';
+      window.location.href = `verify-success.html?method=${method}`;
     }
 
     function handleResend() {
