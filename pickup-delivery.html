@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pickup & Delivery - MarketLink</title>
+  <link href="./src/output.css" rel="stylesheet">
+</head>
+<body class="font-inter bg-[#F3F4F6] text-[#111827] min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-white w-full border-b border-gray-200">
+    <div class="max-w-360 mx-auto h-20 px-6 md:px-16 flex justify-between items-center">
+      <a href="./index.html">
+        <img src="./assets/Gemini_Generated_Image_vjnlfivjnlfivjnl 2.png" alt="MarketLink Logo" class="h-12 w-auto object-contain">
+      </a>
+
+      <div class="flex items-center gap-6">
+        <a href="./login.html" class="text-[#111827] font-semibold text-base hover:text-[#1D4ED8]">
+          Log in
+        </a>
+        <a href="./capstone/account type/index.html" class="bg-[#F59E0B] hover:bg-[#D97706] text-white font-semibold px-6 py-3 rounded-lg transition">
+          Create Account
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Form Section -->
+  <main class="max-w-250 mx-auto w-full px-6 py-12 flex-1">
+    <form id="pickup-delivery-form" class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+
+      <!-- Left Column: Pickup & Delivery Options -->
+      <div class="flex flex-col">
+        <!-- 4-Step Progress Bar (All 4 bars active blue for Step 4 of 4) -->
+        <div class="grid grid-cols-4 gap-3 mb-6">
+          <div class="h-1 bg-[#1D4ED8] rounded-full"></div>
+          <div class="h-1 bg-[#1D4ED8] rounded-full"></div>
+          <div class="h-1 bg-[#1D4ED8] rounded-full"></div>
+          <div class="h-1 bg-[#1D4ED8] rounded-full"></div>
+        </div>
+
+        <span class="text-xs font-medium text-[#475569] mb-1">Step 4 of 4</span>
+        <h1 class="text-2xl font-bold text-[#111827] mb-1">Pickup &amp; Delivery</h1>
+        <p class="text-sm text-[#475569] mb-6">Tell us how retailers can receive their orders from your business.</p>
+
+        <!-- How can retailers get orders? -->
+        <div class="mb-6">
+          <h2 class="text-sm font-bold text-[#111827] mb-3">How can retailers get orders?</h2>
+          <div class="flex flex-col gap-3">
+            <label class="flex items-center gap-3 text-sm text-[#111827] cursor-pointer">
+              <input type="checkbox" name="orderMethod" value="pickup" checked class="w-4 h-4 accent-[#1D4ED8] rounded">
+              <span>Pickup at my shop</span>
+            </label>
+
+            <label class="flex items-center gap-3 text-sm text-[#111827] cursor-pointer">
+              <input type="checkbox" id="deliver-checkbox" name="orderMethod" value="delivery" checked class="w-4 h-4 accent-[#1D4ED8] rounded">
+              <span>I deliver to retailers</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Areas you deliver to -->
+        <div id="delivery-areas-section">
+          <h2 class="text-sm font-bold text-[#111827] mb-3">Areas you deliver to</h2>
+          <div class="flex flex-col gap-3">
+            <label class="flex items-center gap-3 text-sm text-[#111827] cursor-pointer">
+              <input type="checkbox" name="deliveryArea" value="Lagos" checked class="w-4 h-4 accent-[#1D4ED8] rounded">
+              <span>Lagos</span>
+            </label>
+
+            <label class="flex items-center gap-3 text-sm text-[#111827] cursor-pointer">
+              <input type="checkbox" name="deliveryArea" value="Yaba" checked class="w-4 h-4 accent-[#1D4ED8] rounded">
+              <span>Yaba</span>
+            </label>
+
+            <label class="flex items-center gap-3 text-sm text-[#111827] cursor-pointer">
+              <input type="checkbox" name="deliveryArea" value="Lagos Mainland" checked class="w-4 h-4 accent-[#1D4ED8] rounded">
+              <span>Lagos Mainland</span>
+            </label><label class="flex items-center gap-3 text-sm text-[#111827] cursor-pointer">
+              <input type="checkbox" name="deliveryArea" value="Oshodi" checked class="w-4 h-4 accent-[#1D4ED8] rounded">
+              <span>Oshodi</span>
+            </label>
+
+            <label class="flex items-center gap-3 text-sm text-[#111827] cursor-pointer">
+              <input type="checkbox" name="deliveryArea" value="Ikorodu" checked class="w-4 h-4 accent-[#1D4ED8] rounded">
+              <span>Ikorodu</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Delivery Fee & Continue Button -->
+      <div class="flex flex-col md:mt-24">
+        <h2 class="text-sm font-bold text-[#111827] mb-3">Delivery Fee</h2>
+
+        <div class="flex flex-col gap-3 mb-8">
+          <label class="flex items-center gap-3 text-sm text-[#111827] cursor-pointer">
+            <input type="checkbox" name="deliveryFee" value="set-fee" checked class="w-4 h-4 accent-[#1D4ED8] rounded">
+            <span>I set the fee for each order</span>
+          </label>
+
+          <label class="flex items-center gap-3 text-sm text-[#111827] cursor-pointer">
+            <input type="checkbox" name="deliveryFee" value="free-above-limit" class="w-4 h-4 accent-[#1D4ED8] rounded">
+            <span>Free above a set order value</span>
+          </label>
+        </div>
+
+        <!-- Continue Button -->
+        <button type="submit" class="w-full bg-[#F59E0B] hover:bg-[#D97706] text-white font-semibold py-3.5 rounded-lg transition cursor-pointer">
+          Continue
+        </button>
+
+        <!-- Helper Text Under Button -->
+        <p class="text-xs text-[#475569] mt-3 leading-relaxed">
+          Next: add your first products. You can change this later.
+        </p>
+      </div>
+
+    </form>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
