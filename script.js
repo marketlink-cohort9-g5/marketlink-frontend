@@ -111,3 +111,52 @@ if (pickupDeliveryForm) {
     window.location.href = "./capstone/verified-wholesaler/verified wholesaler.html";
   });
 }
+// ==========================================
+// 4. WHOLESALER VERIFICATION STATUS PAGE
+// ==========================================
+const resubmitBtn = document.getElementById("resubmit-btn");
+
+if (resubmitBtn) {
+  const newStallPhoto = document.getElementById("new-stall-photo");
+  const stallPreviewImg = document.getElementById("stall-preview-img");
+  const stallFileName = document.getElementById("stall-file-name");
+  const stallFileMeta = document.getElementById("stall-file-meta");
+  const contactSupportBtn = document.getElementById("contact-support-btn");
+
+  // Load saved business name & location from Step 3 if available
+  const savedBusiness = JSON.parse(localStorage.getItem("marketlinkBusinessInfo"));
+  if (savedBusiness) {
+    const nameEl = document.getElementById("display-business-name");
+    const locEl = document.getElementById("display-market-location");
+    if (savedBusiness.businessName && nameEl) nameEl.textContent = savedBusiness.businessName;
+    if (savedBusiness.shopAddress && locEl) {
+      locEl.textContent = ${savedBusiness.shopAddress}, ${savedBusiness.marketArea || ""};
+    }
+  }
+
+  // Preview newly uploaded shop photo
+  if (newStallPhoto) {
+    newStallPhoto.addEventListener("change", () => {
+      const file = newStallPhoto.files[0];
+      if (file) {
+        stallFileName.textContent = file.name;
+        const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+        stallFileMeta.textContent = ${sizeMB} MB • Ready to resubmit;
+        stallPreviewImg.src = URL.createObjectURL(file);
+      }
+    });
+  }
+
+  // Handle Resubmit click
+  resubmitBtn.addEventListener("click", () => {
+    alert("Your updated stall details have been resubmitted for review!");
+    window.location.href = "./capstone/verified-wholesaler/verified wholesaler.html";
+  });
+
+  // Handle Contact Support click
+  if (contactSupportBtn) {
+    contactSupportBtn.addEventListener("click", () => {
+      alert("MarketLink Support: Call +234 800 MARKETLINK or email support@marketlink.ng");
+    });
+  }
+}

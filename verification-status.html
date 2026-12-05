@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wholesaler Account Status - MarketLink</title>
+  <link href="./src/output.css" rel="stylesheet">
+</head>
+<body class="font-inter bg-[#F3F4F6] text-[#111827] min-h-screen flex flex-col">
+
+  <!-- Top Dashboard Navigation Bar -->
+  <header class="bg-white w-full border-b border-gray-200">
+    <div class="max-w-[1440px] mx-auto h-20 px-6 md:px-16 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="./index.html" class="flex items-center gap-2">
+        <img src="./assets/Gemini_Generated_Image_vjnlfivjnlfivjnl 2.png" alt="MarketLink Logo" class="h-10 w-auto object-contain">
+      </a>
+
+      <!-- Dashboard Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#475569]">
+        <a href="#" class="hover:text-[#111827]">Dashboard</a>
+        <a href="#" class="hover:text-[#111827]">Products</a>
+        <a href="#" class="hover:text-[#111827]">Orders</a>
+        <a href="#" class="flex items-center gap-1.5 text-[#111827] font-semibold">
+          <span>&#128100;</span>
+          <span>My Account</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-[1100px] mx-auto w-full px-6 py-10 flex-1">
+    
+    <!-- Page Header -->
+    <div class="mb-6">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-1">
+        ACCOUNT VERIFICATION &bull; JAKANDE MARKET
+      </p>
+      <h1 class="text-2xl md:text-3xl font-bold text-[#111827]">
+        Wholesaler Account Status
+      </h1>
+    </div>
+
+    <!-- Top Alert Banner: Your Account is Not Verified -->
+    <div class="bg-[#FFFBEB] border border-[#FDE68A] rounded-xl p-5 mb-6 flex items-start gap-4">
+      <div class="bg-[#F59E0B] text-white w-10 h-10 rounded-lg flex items-center justify-center shrink-0 font-bold text-lg">
+        &#9888;
+      </div>
+      <div>
+        <div class="flex flex-wrap items-center gap-2.5 mb-1">
+          <h2 class="text-base font-bold text-[#111827]">Your Account is Not Verified</h2>
+          <span class="bg-[#FEF3C7] text-[#B45309] text-xs font-semibold px-2.5 py-0.5 rounded-full">
+            &bull; Verification Not Approved
+          </span>
+        </div>
+        <p class="text-xs md:text-sm text-[#475569]">
+          Your wholesale stall registration could not be approved by MarketLink Admin yet. Please review the reason below and update your details to resubmit.
+        </p>
+      </div>
+    </div>
+
+    <!-- Two-Column Details Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+      <!-- Left Column (2/3 width): Reason for Rejection & Action Required -->
+      <div class="lg:col-span-2 bg-white border border-gray-200 rounded-xl p-6">
+        <div class="flex justify-between items-center pb-4 mb-5 border-b border-gray-100">
+          <h3 class="text-sm font-bold text-[#111827] flex items-center gap-2">
+            <span class="text-[#1D4ED8]">&#9432;</span>
+            <span>Reason for Rejection &amp; Action Required</span>
+          </h3>
+          <span class="text-[11px] font-bold uppercase tracking-wide text-[#DC2626]">
+            1 ISSUE FOUND
+          </span>
+        </div>
+
+        <!-- Red Rejection Box -->
+        <div class="bg-[#FEF2F2] border border-[#FECACA] rounded-lg p-4 mb-5">
+          <h4 class="text-sm font-bold text-[#B91C1C] mb-1">
+            &#9888; Unclear Stall Signage in Photo
+          </h4>
+          <p class="text-xs text-[#7F1D1D] leading-relaxed">
+            Shop photo was blurry and stall number on Line C could not be clearly read. Please take a well-lit photo showing the full storefront and Line C, Shop 14 signboard.
+          </p>
+        </div>
+        
+        <!-- Info Note -->
+        <p class="text-xs text-[#475569] flex items-start gap-2 mb-6 leading-relaxed">
+          <span class="text-[#1D4ED8] font-bold">&#9432;</span>
+          <span>Once resubmitted, our Jakande Market verification team typically reviews updated applications within 4 business hours.</span>
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="resubmit-btn" class="bg-[#F59E0B] hover:bg-[#D97706] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition cursor-pointer">
+            Update Details &amp; Resubmit
+          </button>
+          <button id="contact-support-btn" class="bg-white hover:bg-gray-50 text-[#111827] border border-gray-300 text-sm font-semibold px-5 py-2.5 rounded-lg transition cursor-pointer">
+            Contact Admin Support
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column (1/3 width): Submitted Stall Details -->
+      <div class="bg-white border border-gray-200 rounded-xl p-6">
+        <div class="flex justify-between items-center pb-4 mb-4 border-b border-gray-100">
+          <h3 class="text-sm font-bold text-[#111827]">Submitted Stall Details</h3>
+          <span class="text-[11px] text-[#475569]">Last updated 2h ago</span>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <!-- Business Name -->
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#475569] mb-0.5">BUSINESS NAME</p>
+            <p id="display-business-name" class="text-sm font-semibold text-[#111827]">
+              Mama Bisi Wholesale Provisions Ltd
+            </p>
+          </div>
+
+          <!-- Market Location -->
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#475569] mb-0.5">MARKET LOCATION</p>
+            <p id="display-market-location" class="text-xs text-[#475569]">
+              &#128205; Line C, Shop 14, Jakande Market
+            </p>
+          </div>
+
+          <!-- Uploaded Shop Photo -->
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#475569] mb-2">UPLOADED SHOP PHOTO</p>
+            <div class="flex items-center gap-3 bg-gray-50 border border-gray-200 rounded-lg p-2.5 mb-2">
+              <img id="stall-preview-img" src="./assets/stall.png" alt="Stall preview" class="w-11 h-11 rounded object-cover shrink-0">
+              <div class="overflow-hidden">
+                <p id="stall-file-name" class="text-xs font-semibold text-[#111827] truncate">stall_front_lineC_14.jpg</p>
+                <p id="stall-file-meta" class="text-[11px] text-[#475569]">1.4 MB &bull; Uploaded 12 May</p>
+              </div>
+            </div>
+
+            <label for="new-stall-photo" class="block w-full text-center text-xs font-semibold text-[#1D4ED8] border border-[#BFDBFE] bg-[#EFF6FF] hover:bg-[#DBEAFE] py-2 rounded-lg cursor-pointer transition">
+              &#8593; Upload New Photo
+            </label>
+            <input type="file" id="new-stall-photo" accept="image/*" class="hidden">
+          </div>
+
+          <!-- Contact Number -->
+          <div class="pt-3 border-t border-gray-100">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#475569] mb-1">CONTACT NUMBER</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#111827]">+234 803 456 7890</span>
+              <div class="flex items-center gap-2">
+                <span class="bg-[#DCFCE7] text-[#15803D] text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                  &#10003; Verified
+                </span>
+                <a href="./business-details.html" class="text-xs font-semibold text-[#1D4ED8] hover:underline">
+                  Edit
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
