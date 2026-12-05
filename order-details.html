@@ -470,7 +470,7 @@
 
         <button 
           type="button" 
-          onclick="window.print()" 
+          onclick="handlePrintReceipt()" 
           class="inline-flex items-center gap-2 bg-[#1D4ED8] hover:bg-blue-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition cursor-pointer"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -493,6 +493,31 @@
         </a>
       </div>
 
+    </div>
+  </div>
+
+<!-- Receipt Ready Confirmation Pop-Up -->
+  <div id="receipt-ready-modal" class="hidden fixed inset-0 z-60 bg-black/50 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-2xl shadow-xl border border-gray-200 p-6 sm:p-7 text-center">
+      <!-- Blue Checkmark Circle -->
+      <div class="w-12 h-12 rounded-full bg-[#1D4ED8] text-white flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+
+      <h3 class="mt-4 text-lg font-bold text-[#111827]">Receipt Ready!</h3>
+      <p class="mt-1.5 text-xs sm:text-sm font-medium text-[#475569]">
+        Your receipt is ready to be printed.
+      </p>
+
+      <button
+        type="button"
+        onclick="closeReceiptReadyModal()"
+        class="mt-5 bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-lg shadow-xs transition cursor-pointer"
+      >
+        Done
+      </button>
     </div>
   </div>
 
@@ -850,6 +875,16 @@
       document.getElementById('receipt-modal').classList.add('hidden');
     }
 
+    function handlePrintReceipt() {
+      document.getElementById('receipt-modal').classList.add('hidden');
+      document.getElementById('receipt-ready-modal').classList.remove('hidden');
+    }
+
+    function closeReceiptReadyModal() {
+      document.getElementById('receipt-ready-modal').classList.add('hidden');
+      window.print();
+    }
+    
     // Populate initial details
     const cleanPhone = currentOrder.phone.replace(/\s+/g, '');
     document.getElementById('order-title').textContent = `Order ${currentOrder.id}`;
