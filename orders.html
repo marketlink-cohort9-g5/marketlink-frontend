@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketLink — Orders</title>
+  <link rel="stylesheet" href="src/output.css" />
+</head>
+<body class="font-inter bg-[#F8FAFC] text-[#111827] min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar (Authenticated Wholesaler Header) -->
+  <header class="bg-white w-full border-b border-gray-200 sticky top-0 z-30">
+    <div class="max-w-360 mx-auto h-16 sm:h-20 px-4 sm:px-6 md:px-12 flex justify-between items-center gap-3">
+      <!-- Logo -->
+      <a href="index.html" class="shrink-0">
+        <img 
+          src="assets/Gemini_Generated_Image_vjnlfivjnlfivjnl 2.png" 
+          alt="MarketLink Logo" 
+          class="h-7 sm:h-11 w-auto object-contain" 
+        />
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="dashboard.html" class="text-sm lg:text-base font-bold text-[#111827] hover:text-[#1D4ED8] transition">
+          Dashboard
+        </a>
+        <a href="products.html" class="text-sm lg:text-base font-bold text-[#111827] hover:text-[#1D4ED8] transition">
+          Products
+        </a>
+        <a href="orders.html" class="text-sm lg:text-base font-bold text-[#1D4ED8]">
+          Orders
+        </a>
+        <a href="account.html" class="inline-flex items-center gap-2 text-sm lg:text-base font-bold text-[#111827] hover:text-[#1D4ED8] transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+          My Account
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button 
+        type="button" 
+        onclick="toggleMobileNav()" 
+        aria-label="Toggle Menu"
+        class="md:hidden p-2 rounded-lg text-[#111827] hover:bg-gray-100 cursor-pointer"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-nav" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-2">
+      <a href="dashboard.html" class="block py-2 text-sm font-bold text-[#111827]">Dashboard</a>
+      <a href="products.html" class="block py-2 text-sm font-bold text-[#111827]">Products</a>
+      <a href="orders.html" class="block py-2 text-sm font-bold text-[#1D4ED8]">Orders</a>
+      <a href="account.html" class="block py-2 text-sm font-bold text-[#111827]">My Account</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-360 w-full mx-auto px-4 sm:px-6 md:px-12 py-6 sm:py-8 space-y-6">
+
+    <!-- Page Title & Action Buttons -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-[#111827]">Orders</h1>
+        <p class="mt-1 text-xs sm:text-sm font-medium text-[#475569]">
+          Review incoming retailer orders, confirm stock availability, and manage pickups.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button 
+          type="button" 
+          onclick="refreshQueue()"
+          class="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 border border-[#1D4ED8] text-[#111827] font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-lg transition cursor-pointer"
+        >
+          <svg id="refresh-icon" class="w-4 h-4 text-[#111827]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-2.64-6.36L21 8m0-5v5h-5"/>
+          </svg>
+          Refresh Queue
+        </button>
+
+        <button 
+          type="button" 
+          onclick="exportOrdersCSV()"
+          class="inline-flex items-center justify-center gap-2 bg-[#F59E0B] hover:bg-[#D97706] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow-xs transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+          Export Orders
+        </button>
+      </div>
+    </div>
+
+    <!-- 3 KPI Summary Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+      <!-- Card 1: Pending Confirmation -->
+      <div class="bg-white border border-gray-200/80 rounded-xl p-5 flex items-start justify-between shadow-2xs">
+        <div>
+          <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#475569]">
+            Pending Confirmation
+          </p>
+          <p id="kpi-pending" class="mt-2 text-3xl sm:text-4xl font-bold text-[#111827]">4</p>
+          <p class="mt-1.5 text-xs font-medium text-[#475569]">Awaiting your review</p>
+        </div>
+        <img src="assets/icon-pending.png" alt="Pending Confirmation" class="w-10 h-10 object-contain shrink-0" />
+      </div>
+      </div>
+
+      <!-- Card 2: Confirmed / Ready -->
+      <div class="bg-white border border-gray-200/80 rounded-xl p-5 flex items-start justify-between shadow-2xs">
+        <div>
+          <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#475569]">
+            Confirmed / Ready
+          </p>
+          <p id="kpi-ready" class="mt-2 text-3xl sm:text-4xl font-bold text-[#111827]">5</p>
+          <p class="mt-1.5 text-xs font-medium text-[#475569]">Ready for retailer pickup</p>
+        </div>
+        <img src="assets/icon-ready.png" alt="Confirmed / Ready" class="w-10 h-10 object-contain shrink-0" />
+      </div>
+      </div>
+
+      <!-- Card 3: Completed This Week -->
+      <div class="bg-white border border-gray-200/80 rounded-xl p-5 flex items-start justify-between shadow-2xs">
+        <div>
+          <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#475569]">
+            Completed This Week
+          </p>
+          <p id="kpi-completed" class="mt-2 text-3xl sm:text-4xl font-bold text-[#111827]">18</p>
+          <p class="mt-1.5 text-xs font-medium text-[#475569]">₦2,450,000 total value</p>
+        </div>
+        <img src="assets/icon-completed.png" alt="Confirmed / Ready" class="w-10 h-10 object-contain shrink-0" />      </div>
+      </div>
+    </section>
+
+    <!-- Search Bar & Filter Pills Card -->
+    <section class="bg-white border border-gray-200/80 rounded-xl p-4 sm:p-5 space-y-4 shadow-2xs">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/>
+            <path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input 
+            type="text" 
+            id="search-input"
+            oninput="renderOrders()"
+            placeholder="Search by Order ID, retailer name, or product..." 
+            class="w-full bg-[#F1F5F9] focus:bg-white border border-transparent focus:border-[#1D4ED8] rounded-lg pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[#111827] placeholder-gray-500 focus:outline-none transition"
+          />
+        </div>
+
+        <!-- Status Dropdown -->
+        <div class="sm:w-52">
+          <select 
+            id="status-select"
+            onchange="syncSelectFilter(this.value)"
+            aria-label="Filter by Status"
+            class="w-full bg-[#F1F5F9] border border-transparent focus:border-[#1D4ED8] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#111827] focus:outline-none cursor-pointer"
+          >
+            <option value="all">All Statuses</option>
+            <option value="Pending Confirmation">Pending Confirmation</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Ready for Pickup">Ready for Pickup</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div id="filter-pills" class="flex flex-wrap items-center gap-2">
+        <button type="button" data-filter="all" onclick="setPillFilter('all')"
+          class="pill-btn bg-[#1D4ED8] text-white text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer">
+          All (12)
+        </button>
+        <button type="button" data-filter="Pending Confirmation" onclick="setPillFilter('Pending Confirmation')"
+          class="pill-btn bg-[#E2E8F0] hover:bg-gray-300 text-[#111827] text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer">
+          Pending (4)
+        </button>
+        <button type="button" data-filter="Confirmed" onclick="setPillFilter('Confirmed')"
+          class="pill-btn bg-[#E2E8F0] hover:bg-gray-300 text-[#111827] text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer">
+          Confirmed (3)
+        </button>
+        <button type="button" data-filter="Ready for Pickup" onclick="setPillFilter('Ready for Pickup')"
+          class="pill-btn bg-[#E2E8F0] hover:bg-gray-300 text-[#111827] text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer">
+          Ready for Pickup (2)
+        </button>
+        <button type="button" data-filter="Completed" onclick="setPillFilter('Completed')"
+          class="pill-btn bg-[#E2E8F0] hover:bg-gray-300 text-[#111827] text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer">
+          Completed (3)
+        </button>
+      </div>
+    </section>
+
+    <!-- Orders Table Card -->
+    <section class="bg-white border border-gray-200/80 rounded-xl overflow-hidden shadow-2xs">
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[880px] text-left border-collapse">
+          <thead>
+            <tr class="bg-[#EEF2FF] text-[#111827] text-[11px] sm:text-xs font-bold uppercase tracking-wider border-b border-gray-200">
+              <th class="py-3.5 pl-6 pr-3">Order ID</th>
+              <th class="py-3.5 px-3">Retailer</th>
+              <th class="py-3.5 px-3">Items Summary</th>
+              <th class="py-3.5 px-3">Total (₦)</th>
+              <th class="py-3.5 px-3">Fulfillment</th>
+              <th class="py-3.5 px-3">Status</th>
+              <th class="py-3.5 pl-3 pr-6 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody" class="divide-y divide-gray-100 text-xs sm:text-sm">
+            <!-- Rendered dynamically via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const ordersData = [
+      {
+        id: '#ML-4092',
+        retailer: 'Mummy Tunde Stores',
+        location: 'Ajah',
+        items: 'Indomie Hungryman (15 ctns),<br>Golden Penny Rice (5 bags)',
+        rawItems: 'Indomie Hungryman (15 ctns), Golden Penny Rice (5 bags)',
+        total: '₦645,500',
+        fulfillment: 'Pickup at Stall',
+        status: 'Pending Confirmation'
+      },
+      {
+        id: '#ML-4091',
+        retailer: 'Chinedu Provisions',
+        location: 'Lekki',
+        items: 'Peak Evaporated Milk (10 ctns),<br>Coca-Cola 50cl (20 packs)',
+        rawItems: 'Peak Evaporated Milk (10 ctns), Coca-Cola 50cl (20 packs)',
+        total: '₦329,000',
+        fulfillment: 'Pickup at Stall',
+        status: 'Pending Confirmation'
+      },
+      {
+        id: '#ML-4090',
+        retailer: 'Blessing Supermarket',
+        location: 'Sangotedo',
+        items: 'Ariel Washing Powder (8 ctns),<br>Kellogg’s Corn Flakes (5 ctns)',
+        rawItems: "Ariel Washing Powder (8 ctns), Kellogg's Corn Flakes (5 ctns)",
+        total: '₦369,400',
+        fulfillment: 'Pickup at Stall',
+        status: 'Confirmed'
+      },
+      {
+        id: '#ML-4089',
+        retailer: 'Iya Basira Mart',
+        location: 'Ikota',
+        items: 'Golden Penny Long Grain Rice<br>50kg (10 bags)',
+        rawItems: 'Golden Penny Long Grain Rice 50kg (10 bags)',
+        total: '₦745,000',
+        fulfillment: 'Pickup at Stall',
+        status: 'Ready for Pickup'
+      },
+      {
+        id: '#ML-4088',
+        retailer: 'Oluwaseun Mini-Mart',
+        location: 'Chevron',
+        items: 'Indomie Hungryman (20 ctns),<br>Coca-Cola 50cl (15 packs)',
+        rawItems: 'Indomie Hungryman (20 ctns), Coca-Cola 50cl (15 packs)',
+        total: '₦427,000',
+        fulfillment: 'Pickup at Stall',
+        status: 'Completed'
+      }
+    ];
+
+    let activeFilter = 'all';
+
+    function toggleMobileNav() {
+      document.getElementById('mobile-nav').classList.toggle('hidden');
+    }
+
+    function setPillFilter(filter) {
+      activeFilter = filter;
+      document.getElementById('status-select').value = filter;
+      updatePillStyles();
+      renderOrders();
+    }
+
+    function syncSelectFilter(filter) {
+      activeFilter = filter;
+      updatePillStyles();
+      renderOrders();
+    }
+
+    function updatePillStyles() {
+      document.querySelectorAll('.pill-btn').forEach(btn => {
+        if (btn.dataset.filter === activeFilter) {
+          btn.className = 'pill-btn bg-[#1D4ED8] text-white text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer';
+        } else {
+          btn.className = 'pill-btn bg-[#E2E8F0] hover:bg-gray-300 text-[#111827] text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer';
+        }
+      });
+    }
+
+    function getStatusBadge(status) {
+      switch (status) {
+        case 'Pending Confirmation':
+          return `<span class="inline-block bg-[#FDE6C4] text-[#9A3412] font-semibold text-xs px-3 py-1 rounded-full whitespace-nowrap">Pending Confirmation</span>`;
+        case 'Confirmed':
+          return `<span class="inline-block bg-[#DBEAFE] text-[#1D4ED8] font-semibold text-xs px-3 py-1 rounded-full whitespace-nowrap">Confirmed</span>`;
+        case 'Ready for Pickup':
+          return `<span class="inline-block bg-[#86EFAC] text-[#065F46] font-semibold text-xs px-3 py-1 rounded-full whitespace-nowrap">Ready for Pickup</span>`;
+        case 'Completed':
+          return `<span class="inline-block bg-[#E2E8F0] text-[#334155] font-semibold text-xs px-3 py-1 rounded-full whitespace-nowrap">Completed</span>`;
+        default:
+          return status;
+      }
+    }
+
+    function getActionButtons(order) {
+      if (order.status === 'Pending Confirmation') {
+        return `
+          <div class="inline-flex items-center justify-end gap-1.5">
+            <button type="button" onclick="advanceOrder('${order.id}', 'Confirmed')"
+              class="bg-[#F59E0B] hover:bg-[#D97706] text-white font-semibold text-xs px-3 py-1.5 rounded-md transition cursor-pointer whitespace-nowrap">
+              Confirm Order
+            </button>
+            <button type="button" onclick="alert('Adjust stock/quantities for ${order.id}')"
+              class="bg-[#E0E7FF] hover:bg-blue-200 text-[#1D4ED8] font-semibold text-xs px-3 py-1.5 rounded-md transition cursor-pointer">
+              Adjust
+            </button>
+            <button type="button" onclick="viewOrder('${order.id}')"
+              class="bg-[#E2E8F0] hover:bg-gray-300 text-[#111827] font-semibold text-xs px-3 py-1.5 rounded-md transition cursor-pointer">
+              View
+            </button>
+          </div>
+        `;
+      }
+      if (order.status === 'Confirmed') {
+        return `
+          <div class="inline-flex items-center justify-end gap-1.5">
+            <button type="button" onclick="advanceOrder('${order.id}', 'Ready for Pickup')"
+              class="bg-[#1D4ED8] hover:bg-blue-800 text-white font-semibold text-xs px-3.5 py-1.5 rounded-md transition cursor-pointer whitespace-nowrap">
+              Mark Ready
+            </button>
+            <button type="button" onclick="viewOrder('${order.id}')"
+              class="bg-[#E2E8F0] hover:bg-gray-300 text-[#111827] font-semibold text-xs px-3 py-1.5 rounded-md transition cursor-pointer">
+              View
+            </button>
+          </div>
+        `;
+      }
+      if (order.status === 'Ready for Pickup') {
+        return `
+          <div class="inline-flex items-center justify-end gap-1.5">
+            <button type="button" onclick="advanceOrder('${order.id}', 'Completed')"
+              class="bg-[#065F46] hover:bg-emerald-900 text-white font-semibold text-xs px-3 py-1.5 rounded-md transition cursor-pointer whitespace-nowrap">
+              Mark Completed
+            </button>
+            <button type="button" onclick="viewOrder('${order.id}')"
+              class="bg-[#E2E8F0] hover:bg-gray-300 text-[#111827] font-semibold text-xs px-3 py-1.5 rounded-md transition cursor-pointer">
+              View
+            </button>
+          </div>
+        `;
+      }
+      return `
+        <div class="inline-flex items-center justify-end">
+          <button type="button" onclick="viewOrder('${order.id}')"
+            class="bg-[#E2E8F0] hover:bg-gray-300 text-[#111827] font-semibold text-xs px-3 py-1.5 rounded-md transition cursor-pointer">
+            View
+          </button>
+        </div>
+      `;
+    }
+
+    function advanceOrder(orderId, nextStatus) {
+      const target = ordersData.find(o => o.id === orderId);
+      if (target) {
+        target.status = nextStatus;
+        renderOrders();
+      }
+    }
+
+    function viewOrder(orderId) {
+      window.location.href = `order-details.html?id=${encodeURIComponent(orderId)}`;
+    }
+
+    function renderOrders() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const tbody = document.getElementById('orders-tbody');
+
+      const filtered = ordersData.filter(order => {
+        const matchesStatus = activeFilter === 'all' || order.status === activeFilter;
+        const matchesQuery = !query ||
+          order.id.toLowerCase().includes(query) ||
+          order.retailer.toLowerCase().includes(query) ||
+          order.location.toLowerCase().includes(query) ||
+          order.rawItems.toLowerCase().includes(query);
+        return matchesStatus && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-10 text-center text-sm font-medium text-[#475569]">
+              No matching orders found.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(order => `
+        <tr class="hover:bg-gray-50/70 transition">
+          <td class="py-4 pl-6 pr-3 font-bold text-[#1D4ED8] whitespace-nowrap">
+            <a href="order-details.html?id=${encodeURIComponent(order.id)}" class="hover:underline">${order.id}</a>
+          </td>
+          <td class="py-4 px-3 whitespace-nowrap">
+            <p class="font-bold text-[#111827]">${order.retailer}</p>
+            <p class="text-xs text-[#475569]">${order.location}</p>
+          </td>
+          <td class="py-4 px-3 text-xs sm:text-sm font-medium text-[#111827] leading-snug">
+            ${order.items}
+          </td>
+          <td class="py-4 px-3 font-bold text-[#111827] whitespace-nowrap">
+            ${order.total}
+          </td>
+          <td class="py-4 px-3 text-xs font-medium text-[#475569] whitespace-nowrap">
+            ${order.fulfillment}
+          </td>
+          <td class="py-4 px-3">
+            ${getStatusBadge(order.status)}
+          </td>
+          <td class="py-4 pl-3 pr-6 text-right">
+            ${getActionButtons(order)}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function refreshQueue() {
+      const icon = document.getElementById('refresh-icon');
+      icon.classList.add('animate-spin');
+      setTimeout(() => {
+        icon.classList.remove('animate-spin');
+        renderOrders();
+      }, 450);
+    }
+
+    function exportOrdersCSV() {
+      const headers = ['Order ID', 'Retailer', 'Location', 'Items Summary', 'Total', 'Fulfillment', 'Status'];
+      const rows = ordersData.map(o => [
+        o.id, o.retailer, o.location, `"${o.rawItems}"`, `"${o.total}"`, o.fulfillment, o.status
+      ]);
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'marketlink-orders.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderOrders();
+  </script>
+
+</body>
+</html>
