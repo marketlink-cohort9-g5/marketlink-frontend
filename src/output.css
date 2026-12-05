@@ -1084,6 +1084,9 @@
   .bg-\[\#EEF2FF\]\/70 {
     background-color: color-mix(in oklab, #EEF2FF 70%, transparent);
   }
+  .bg-\[\#EEF2FF\]\/80 {
+    background-color: color-mix(in oklab, #EEF2FF 80%, transparent);
+  }
   .bg-\[\#EFF6FF\] {
     background-color: #EFF6FF;
   }
@@ -1101,6 +1104,9 @@
   }
   .bg-\[\#FDE6C4\] {
     background-color: #FDE6C4;
+  }
+  .bg-\[\#FDE6C4\]\/70 {
+    background-color: color-mix(in oklab, #FDE6C4 70%, transparent);
   }
   .bg-\[\#FEE2E2\] {
     background-color: #FEE2E2;
@@ -1611,6 +1617,9 @@
   }
   .text-\[\#29303a\] {
     color: #29303a;
+  }
+  .text-\[\#78350F\] {
+    color: #78350F;
   }
   .text-\[\#111827\] {
     color: #111827;
@@ -2319,6 +2328,9 @@
     }
     .sm\:max-w-sm {
       max-width: var(--container-sm);
+    }
+    .sm\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .sm\:flex-row {
       flex-direction: row;
