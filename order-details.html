@@ -362,6 +362,140 @@
 
   </main>
 
+  <!-- Order Receipt Modal -->
+  <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-2xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-xl rounded-2xl shadow-xl border border-gray-200 overflow-hidden my-auto">
+      
+      <!-- Modal Header -->
+      <div class="bg-[#F8FAFC] px-5 sm:px-6 py-4 border-b border-gray-200 flex items-start justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-[#111827]">Order Receipt</h2>
+          <p class="text-xs font-medium text-[#475569] mt-0.5">MarketLink Wholesale Exchange • Jakande Market</p>
+        </div>
+        <button 
+          type="button" 
+          onclick="closeReceiptModal()" 
+          aria-label="Close Receipt"
+          class="p-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body (Printable Area) -->
+      <div id="receipt-printable" class="p-5 sm:p-6 space-y-5">
+        
+        <!-- Order ID & Pickup Code Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-gray-200">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="receipt-order-id" class="text-base sm:text-lg font-bold text-[#111827]">Order #ML-4092</span>
+              <span class="inline-flex items-center gap-1 bg-[#86EFAC] text-[#065F46] text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Completed &amp; Settled
+              </span>
+            </div>
+            <p class="text-xs font-medium text-[#475569] mt-1">Date &amp; Time: Today, 11:15 AM</p>
+          </div>
+
+          <div class="bg-[#EEF2FF] rounded-xl px-4 py-2.5 sm:text-right">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#475569]">Pickup Code</p>
+            <p id="receipt-pickup-code" class="text-sm sm:text-base font-bold text-[#1D4ED8] mt-0.5">4829 (Verified)</p>
+          </div>
+        </div>
+
+        <!-- Wholesaler & Retailer Info Boxes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="bg-[#F8FAFC] border border-gray-100 rounded-xl p-3.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#475569]">Wholesaler</p>
+            <p class="text-xs sm:text-sm font-bold text-[#111827] mt-1">Mama Bisi Wholesale Provisions Ltd</p>
+            <p class="text-xs text-[#475569] mt-0.5">Line C, Shop 14, Jakande Market</p>
+          </div>
+
+          <div class="bg-[#F8FAFC] border border-gray-100 rounded-xl p-3.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#475569]">Retailer</p>
+            <p id="receipt-retailer-name" class="text-xs sm:text-sm font-bold text-[#111827] mt-1">Mummy Tunde Stores</p>
+            <p id="receipt-retailer-contact" class="text-xs text-[#475569] mt-0.5">Ajah, Lagos • +234 802 345 6789</p>
+          </div>
+        </div>
+
+        <!-- Receipt Items Table -->
+        <div class="border border-gray-200 rounded-xl overflow-hidden">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#F1F5F9] text-[#475569] text-[11px] font-bold border-b border-gray-200">
+                <th class="py-2.5 px-3.5">Item</th>
+                <th class="py-2.5 px-3 text-center">Qty × Unit Price</th>
+                <th class="py-2.5 px-3.5 text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody id="receipt-items-tbody" class="divide-y divide-gray-100">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Settlement Summary Box -->
+        <div class="bg-[#F1F5F9] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium text-[#475569]">Subtotal</span>
+            <span id="receipt-subtotal" class="font-bold text-[#111827]">₦645,500</span>
+          </div>
+          <div class="flex items-center justify-between text-xs pb-2.5 border-b border-gray-200">
+            <span class="font-medium text-[#475569]">Fulfillment</span>
+            <span class="font-bold text-[#111827]">Pickup at Stall (Line C, Shop 14)</span>
+          </div>
+          <div class="flex items-center justify-between pt-0.5">
+            <span class="text-sm sm:text-base font-bold text-[#111827]">Total Settled</span>
+            <span id="receipt-total-settled" class="text-xl sm:text-2xl font-bold text-[#1D4ED8]">₦645,500</span>
+          </div>
+          <p class="text-[11px] font-medium text-[#475569]">Settled directly at stall.</p>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer Buttons -->
+      <div class="bg-[#F8FAFC] px-5 sm:px-6 py-4 border-t border-gray-200 flex flex-wrap items-center justify-end gap-2.5">
+        <button 
+          type="button" 
+          onclick="closeReceiptModal()" 
+          class="bg-white hover:bg-gray-100 border border-gray-300 text-[#111827] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition cursor-pointer"
+        >
+          Close
+        </button>
+
+        <button 
+          type="button" 
+          onclick="window.print()" 
+          class="inline-flex items-center gap-2 bg-[#1D4ED8] hover:bg-blue-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          Print / Save PDF
+        </button>
+
+        <a 
+          id="receipt-whatsapp-btn"
+          href="https://wa.me/2348023456789" 
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+          </svg>
+          Share via WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </div>
+
   <script>
     const orderRecords = {
       '#ML-4092': {
@@ -678,28 +812,42 @@
     }
 
     function downloadReceipt() {
-      const lines = [
-        'MARKETLINK WHOLESALE RECEIPT',
-        '========================================',
-        `Order ID:       ${currentOrder.id}`,
-        `Retailer:       ${currentOrder.retailer} (${currentOrder.location})`,
-        `Pickup Stall:   Line C, Shop 14, Jakande Market`,
-        `Pickup Code:    ${currentOrder.pickupCode} (Verified)`,
-        `Status:         Completed`,
-        '----------------------------------------',
-        'ITEMS:',
-        ...currentOrder.items.map(i => `- ${i.name}: ${i.available} ${i.unit} x ${formatNaira(i.unitPrice)} = ${formatNaira(i.available * i.unitPrice)}`),
-        '----------------------------------------',
-        `TOTAL PAID:     ${document.getElementById('summary-total').textContent}`,
-        '========================================'
-      ];
-      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `MarketLink-Receipt-${currentOrder.id.replace('#', '')}.txt`;
-      a.click();
-      URL.revokeObjectURL(url);
+      let total = 0;
+      const receiptTbody = document.getElementById('receipt-items-tbody');
+
+      receiptTbody.innerHTML = currentOrder.items.map(item => {
+        const lineTotal = item.available * item.unitPrice;
+        total += lineTotal;
+        return `
+          <tr>
+            <td class="py-3 px-3.5 font-bold text-[#111827]">${item.name}</td>
+            <td class="py-3 px-3 text-center text-[#475569] whitespace-nowrap">
+              ${item.available} ${item.unit} × ${formatNaira(item.unitPrice)}
+            </td>
+            <td class="py-3 px-3.5 text-right font-bold text-[#111827] whitespace-nowrap">
+              ${formatNaira(lineTotal)}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const formattedTotal = formatNaira(total);
+      const cleanPhone = currentOrder.phone.replace(/\s+/g, '').replace('+', '');
+      const waMessage = encodeURIComponent(`MarketLink Receipt for Order ${currentOrder.id}: Total Settled ${formattedTotal} (Pickup Code: ${currentOrder.pickupCode} - Verified).`);
+
+      document.getElementById('receipt-order-id').textContent = `Order ${currentOrder.id}`;
+      document.getElementById('receipt-pickup-code').textContent = `${currentOrder.pickupCode} (Verified)`;
+      document.getElementById('receipt-retailer-name').textContent = currentOrder.retailer;
+      document.getElementById('receipt-retailer-contact').textContent = `${currentOrder.location} • ${currentOrder.phone}`;
+      document.getElementById('receipt-subtotal').textContent = formattedTotal;
+      document.getElementById('receipt-total-settled').textContent = formattedTotal;
+      document.getElementById('receipt-whatsapp-btn').href = `https://wa.me/${cleanPhone}?text=${waMessage}`;
+
+      document.getElementById('receipt-modal').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receipt-modal').classList.add('hidden');
     }
 
     // Populate initial details
