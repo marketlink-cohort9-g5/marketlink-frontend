@@ -173,3 +173,12 @@ try {
 
 const requestedType = new URLSearchParams(location.search).get("type");
 if (requestedType) setAccountType(requestedType);
+
+const continueBtn = document.getElementById("continue-button");
+
+if (continueBtn) {
+  continueBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.location.href = "../../verify-method.html";
+  });
+}
