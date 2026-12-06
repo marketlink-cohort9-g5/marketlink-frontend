@@ -13,14 +13,14 @@ if (createAccountBtn) {
 if (wholesalerBtn) {
   wholesalerBtn.addEventListener("click", () => {
     localStorage.setItem("selectedRole", "wholesaler");
-    window.location.href = accountTypePath;
+    window.location.href = "./capstone/account type/index.html";
   });
 }
 
 if (retailerBtn) {
   retailerBtn.addEventListener("click", () => {
     localStorage.setItem("selectedRole", "retailer");
-    window.location.href = accountTypePath;
+    window.location.href = "./capstone/account type/index.html";
   });
 }
 // --- BUSINESS DETAILS PAGE (Step 3 of 4) ---
@@ -130,7 +130,7 @@ if (resubmitBtn) {
     const locEl = document.getElementById("display-market-location");
     if (savedBusiness.businessName && nameEl) nameEl.textContent = savedBusiness.businessName;
     if (savedBusiness.shopAddress && locEl) {
-      locEl.textContent = `${savedBusiness.shopAddress}, ${savedBusiness.marketArea || ""}`;
+      locEl.textContent = ${savedBusiness.shopAddress}, ${savedBusiness.marketArea || ""};
     }
   }
 
@@ -141,7 +141,7 @@ if (resubmitBtn) {
       if (file) {
         stallFileName.textContent = file.name;
         const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
-        stallFileMeta.textContent = `${sizeMB} MB • Ready to resubmit`;
+        stallFileMeta.textContent = ${sizeMB} MB • Ready to resubmit;
         stallPreviewImg.src = URL.createObjectURL(file);
       }
     });
