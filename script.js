@@ -2,6 +2,47 @@ const createAccountBtn = document.getElementById("create-account-btn");
 const wholesalerBtn = document.getElementById("wholesaler-btn");
 const retailerBtn = document.getElementById("retailer-btn");
 
+// Helper function to verify image format, file size, and pixel clarity
+function verifyImageFile(file) {
+  return new Promise((resolve) => {
+    if (!file) {
+      resolve({ valid: false, reason: "Missing image file" });
+      return;
+    }
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (!allowedTypes.includes(file.type)) {
+      resolve({ valid: false, reason: "Invalid file format (must be JPG, PNG, or WEBP)" });
+      return;
+    }
+
+    const minSizeBytes = 50 * 1024;
+    if (file.size < minSizeBytes) {
+      resolve({ valid: false, reason: "Photo file size is too small and likely blurry" });
+      return;
+    }
+
+    const img = new Image();
+    const objectUrl = URL.createObjectURL(file);
+
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      if (img.width < 600 || img.height < 400) {
+        resolve({ valid: false, reason: "Photo resolution is too low to read signage clearly" });
+      } else {
+        resolve({ valid: true, reason: "Verified" });
+      }
+    };
+
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve({ valid: false, reason: "Corrupted or unreadable image file" });
+    };
+
+    img.src = objectUrl;
+  });
+}
+
 const accountTypePath = "./capstone/account type/index.html";
 
 if (createAccountBtn) {
@@ -49,50 +90,6 @@ if (businessForm) {
         shopPhotoName.textContent = shopPhotoInput.files[0].name;
         shopPhotoName.classList.replace("text-[#475569]", "text-[#111827]");
       }
-    });
-  }
-
-  // Helper function to verify image format, file size, and pixel clarity
-  function verifyImageFile(file) {
-    return new Promise((resolve) => {
-      if (!file) {
-        resolve({ valid: false, reason: "Missing image file" });
-        return;
-      }
-
-      // 1. Check file type (must be JPEG, PNG, or WEBP)
-      const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
-      if (!allowedTypes.includes(file.type)) {
-        resolve({ valid: false, reason: "Invalid file format (must be JPG, PNG, or WEBP)" });
-        return;
-      }
-
-      // 2. Check minimum file size (reject files under 50KB as too blurry/low quality)
-      const minSizeBytes = 50 * 1024;
-      if (file.size < minSizeBytes) {
-        resolve({ valid: false, reason: "Photo file size is too small and likely blurry" });
-        return;
-      }
-
-      // 3. Check actual pixel resolution (must be at least 600x400px)
-      const img = new Image();
-      const objectUrl = URL.createObjectURL(file);
-
-      img.onload = () => {
-        URL.revokeObjectURL(objectUrl);
-        if (img.width < 600 || img.height < 400) {
-          resolve({ valid: false, reason: "Photo resolution is too low to read signage clearly" });
-        } else {
-          resolve({ valid: true, reason: "Verified" });
-        }
-      };
-
-      img.onerror = () => {
-        URL.revokeObjectURL(objectUrl);
-        resolve({ valid: false, reason: "Corrupted or unreadable image file" });
-      };
-
-      img.src = objectUrl;
     });
   }
 
@@ -183,51 +180,109 @@ if (pickupDeliveryForm) {
   });
 }
 // ==========================================
-// 4. WHOLESALER VERIFICATION STATUS PAGE
+// 4. WHOLESALER VERIFICATION STATUS & MODAL
 // ==========================================
 const resubmitBtn = document.getElementById("resubmit-btn");
 
 if (resubmitBtn) {
-  const newStallPhoto = document.getElementById("new-stall-photo");
-  const stallPreviewImg = document.getElementById("stall-preview-img");
-  const stallFileName = document.getElementById("stall-file-name");
-  const stallFileMeta = document.getElementById("stall-file-meta");
-  const contactSupportBtn = document.getElementById("contact-support-btn");
+  const resubmitModal = document.getElementById("resubmit-modal");
+  const closeModalX = document.getElementById("close-modal-x");
+  const cancelModalBtn = document.getElementById("cancel-modal-btn");
+  const modalResubmitForm = document.getElementById("modal-resubmit-form");
 
-  // Load saved business name & location from Step 3 if available
+  const modalBusinessName = document.getElementById("modal-business-name");
+  const modalMarketLocation = document.getElementById("modal-market-location");
+  const modalPhotoInput = document.getElementById("modal-photo-input");
+  const modalPhotoName = document.getElementById("modal-photo-name");
+
+  // Load saved business info from localStorage into both the page and modal
   const savedBusiness = JSON.parse(localStorage.getItem("marketlinkBusinessInfo"));
   if (savedBusiness) {
     const nameEl = document.getElementById("display-business-name");
     const locEl = document.getElementById("display-market-location");
-    if (savedBusiness.businessName && nameEl) nameEl.textContent = savedBusiness.businessName;
-    if (savedBusiness.shopAddress && locEl) {
-      locEl.textContent = `${savedBusiness.shopAddress}, ${savedBusiness.marketArea || ""}`;
+    const fullLocation = `${savedBusiness.shopAddress || ""}, ${savedBusiness.marketArea || ""}`.replace(/^, |, $/g, "");
+
+    if (savedBusiness.businessName) {
+      if (nameEl) nameEl.textContent = savedBusiness.businessName;
+      if (modalBusinessName) modalBusinessName.value = savedBusiness.businessName;
+    }
+    if (fullLocation) {
+      if (locEl) locEl.textContent = fullLocation;
+      if (modalMarketLocation) modalMarketLocation.value = fullLocation;
     }
   }
 
-  // Preview newly uploaded shop photo
-  if (newStallPhoto) {
-    newStallPhoto.addEventListener("change", () => {
-      const file = newStallPhoto.files[0];
-      if (file) {
-        stallFileName.textContent = file.name;
-        const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
-        stallFileMeta.textContent = `${sizeMB} MB • Ready to resubmit`;
-        stallPreviewImg.src = URL.createObjectURL(file);
+  // Open the pop-up modal
+  resubmitBtn.addEventListener("click", () => {
+    if (resubmitModal) {
+      resubmitModal.classList.remove("hidden");
+      resubmitModal.classList.add("flex");
+      resubmitModal.style.display = "flex";
+    }
+  });
+
+  // Close modal helper function
+  function closeResubmitModal() {
+    if (resubmitModal) {
+      resubmitModal.classList.add("hidden");
+      resubmitModal.classList.remove("flex");
+      resubmitModal.style.display = "none";
+    }
+  }
+
+  if (closeModalX) closeModalX.addEventListener("click", closeResubmitModal);
+  if (cancelModalBtn) cancelModalBtn.addEventListener("click", closeResubmitModal);
+
+  // Close modal if user clicks on the dark background outside the white card
+  if (resubmitModal) {
+    resubmitModal.addEventListener("click", (e) => {
+      if (e.target === resubmitModal) closeResubmitModal();
+    });
+  }
+
+  // Update file name when user clicks "Replace Photo" inside the modal
+  if (modalPhotoInput && modalPhotoName) {
+    modalPhotoInput.addEventListener("change", () => {
+      if (modalPhotoInput.files.length > 0) {
+        modalPhotoName.textContent = modalPhotoInput.files[0].name;
       }
     });
   }
 
-  // Handle Resubmit click
-  resubmitBtn.addEventListener("click", () => {
-    alert("Your updated stall details have been resubmitted for review!");
-    window.location.href = "./capstone/verified-wholesaler/verified wholesaler.html";
-  });
+  // Handle "Resubmit for Verification" form submit inside modal
+  if (modalResubmitForm) {
+    modalResubmitForm.addEventListener("submit", async (e) => {
+      e.preventEvent();
 
-  // Handle Contact Support click
-  if (contactSupportBtn) {
-    contactSupportBtn.addEventListener("click", () => {
-      alert("MarketLink Support: Call +234 800 MARKETLINK or email support@marketlink.ng");
+      const newPhotoFile = modalPhotoInput ? modalPhotoInput.files[0] : null;
+
+      // 1. Check that the user actually selected a replacement photo
+      if (!newPhotoFile) {
+        alert("Please upload a clearer replacement photo of your stall before resubmitting.");
+        return;
+      }
+
+      // 2. Verify image format, file size (>50KB), and pixel clarity (>600x400px)
+      const photoCheck = await verifyImageFile(newPhotoFile);
+
+      if (!photoCheck.valid) {
+        alert(`Photo rejected: ${photoCheck.reason}. Please take a clearer, well-lit photo.`);
+        return;
+      }
+
+      // 3. Save updated business details once the photo passes verification
+      const updatedInfo = {
+        businessName: modalBusinessName.value.trim(),
+        shopAddress: modalMarketLocation.value.trim(),
+        marketArea: "",
+      };
+      localStorage.setItem("marketlinkBusinessInfo", JSON.stringify(updatedInfo));
+
+      closeResubmitModal();
+      alert("Clear photo verified! Your stall details have been resubmitted.");
+
+      // Redirect to Step 4 (Pickup & Delivery)
+      window.location.href = "./pickup-delivery.html";
     });
   }
 }

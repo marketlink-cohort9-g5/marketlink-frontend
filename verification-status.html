@@ -164,6 +164,114 @@
     </div>
   </main>
 
+  <!-- Update Details & Resubmit Pop-Up Modal -->
+<div id="resubmit-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+  <div class="bg-white w-full max-w-[560px] rounded-2xl shadow-xl p-6 md:p-8 relative">
+
+    <!-- Top Header & Close (X) Button -->
+    <div class="flex justify-between items-start mb-4">
+      <div>
+        <h2 class="text-xl font-bold text-[#111827]">Update Details &amp; Resubmit</h2>
+        <p class="text-xs text-[#475569] mt-0.5">
+          Resolve the flagged issues below and resubmit your stall for admin verification.
+        </p>
+      </div>
+      <button type="button" id="close-modal-x" class="text-gray-400 hover:text-gray-700 text-xl font-bold leading-none cursor-pointer">
+        &times;
+      </button>
+    </div>
+
+    <!-- Red Flagged Issue Banner -->
+    <div class="bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-4 py-2.5 mb-5 flex items-center gap-2 text-xs font-semibold text-[#B91C1C]">
+      <span>&#9888;</span>
+      <span>1 Issue Flagged: Unclear Stall Signage in Photo</span>
+    </div>
+
+    <!-- Modal Form -->
+    <form id="modal-resubmit-form" class="flex flex-col gap-4">
+
+      <!-- Two-Column Inputs: Business Name & Market Location -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label for="modal-business-name" class="block text-xs font-semibold text-[#111827] mb-1.5">
+            Business Name
+          </label>
+          <input 
+            type="text" 
+            id="modal-business-name" 
+            value="Mama Bisi Wholesale Provision" 
+            required
+            class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs text-[#111827] focus:outline-none focus:border-[#1D4ED8]"
+          >
+        </div>
+
+        <div>
+          <label for="modal-market-location" class="block text-xs font-semibold text-[#111827] mb-1.5">
+            Market Location
+          </label>
+          <input 
+            type="text" 
+            id="modal-market-location" 
+            value="Line C, Shop 14, Jakande Market" 
+            required
+            class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs text-[#111827] focus:outline-none focus:border-[#1D4ED8]"
+          >
+        </div>
+      </div>
+
+      <!-- Upload Clearer Stall Signage Photo -->
+      <div>
+        <div class="flex justify-between items-center mb-1.5">
+          <label class="text-xs font-semibold text-[#111827]">
+            Upload Clearer Stall Signage Photo
+          </label>
+          <span class="bg-[#FEF3C7] text-[#B45309] text-[10px] font-semibold px-2 py-0.5 rounded-full">
+            Needs clearer photo
+          </span>
+        </div>
+
+        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-lg border border-gray-300 bg-gray-50">
+          <div class="flex items-center gap-2 overflow-hidden">
+            <span class="text-[#1D4ED8] text-sm">&#128247;</span>
+            <span id="modal-photo-name" class="text-xs text-[#111827] truncate">stall_front_lineC_14.jpg</span>
+          </div>
+
+          <label for="modal-photo-input" class="px-3 py-1.5 text-xs font-semibold text-[#111827] bg-white border border-gray-300 rounded-md hover:bg-gray-100 cursor-pointer shrink-0">
+            &#8635; Replace Photo
+          </label>
+          <input type="file" id="modal-photo-input" accept="image/*" class="hidden">
+        </div>
+
+        <p class="text-[11px] text-[#475569] mt-1.5">
+          Take a well-lit photo showing the full storefront and Line C, Shop 14 signboard.
+        </p>
+      </div>
+
+      <!-- Optional Note to Admin -->
+      <div>
+        <label for="modal-admin-note" class="block text-xs font-semibold text-[#111827] mb-1.5">
+          Optional Note to Admin
+        </label>
+        <textareaid="modal-admin-note" 
+          rows="3" 
+          placeholder="Add any clarification for the verification team (optional)..."
+          class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs text-[#111827] focus:outline-none focus:border-[#1D4ED8]"
+        ></textarea>
+      </div>
+
+      <!-- Bottom Buttons: Cancel & Resubmit for Verification -->
+      <div class="flex justify-end items-center gap-3 pt-3 border-t border-gray-100 mt-1">
+        <button type="button" id="cancel-modal-btn" class="px-5 py-2.5 text-xs font-semibold text-[#111827] bg-white border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+          Cancel
+        </button>
+        <button type="submit" class="px-6 py-2.5 text-xs font-semibold text-white bg-[#F59E0B] hover:bg-[#D97706] rounded-lg transition cursor-pointer">
+          Resubmit for Verification
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
   <script src="./script.js"></script>
 </body>
 </html>
