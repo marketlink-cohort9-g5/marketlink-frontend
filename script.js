@@ -52,8 +52,52 @@ if (businessForm) {
     });
   }
 
+  // Helper function to verify image format, file size, and pixel clarity
+  function verifyImageFile(file) {
+    return new Promise((resolve) => {
+      if (!file) {
+        resolve({ valid: false, reason: "Missing image file" });
+        return;
+      }
+
+      // 1. Check file type (must be JPEG, PNG, or WEBP)
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+      if (!allowedTypes.includes(file.type)) {
+        resolve({ valid: false, reason: "Invalid file format (must be JPG, PNG, or WEBP)" });
+        return;
+      }
+
+      // 2. Check minimum file size (reject files under 50KB as too blurry/low quality)
+      const minSizeBytes = 50 * 1024;
+      if (file.size < minSizeBytes) {
+        resolve({ valid: false, reason: "Photo file size is too small and likely blurry" });
+        return;
+      }
+
+      // 3. Check actual pixel resolution (must be at least 600x400px)
+      const img = new Image();
+      const objectUrl = URL.createObjectURL(file);
+
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        if (img.width < 600 || img.height < 400) {
+          resolve({ valid: false, reason: "Photo resolution is too low to read signage clearly" });
+        } else {
+          resolve({ valid: true, reason: "Verified" });
+        }
+      };
+
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        resolve({ valid: false, reason: "Corrupted or unreadable image file" });
+      };
+
+      img.src = objectUrl;
+    });
+  }
+
   // Handle Continue button submission
-  businessForm.addEventListener("submit", (e) => {
+  businessForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const businessData = {
@@ -64,8 +108,35 @@ if (businessForm) {
     };
 
     localStorage.setItem("marketlinkBusinessInfo", JSON.stringify(businessData));
-    window.location.href = "./pickup-delivery.html";
+   
+    // Check for errors (e.g., missing ID photo, missing shop photo, or empty fields)
+    const hasNoIdPhoto = !validIdInput || validIdInput.files.length === 0;
+    const hasNoShopPhoto = !shopPhotoInput || shopPhotoInput.files.length === 0;
+    const hasEmptyFields =
+      !businessData.businessName ||
+      !businessData.marketArea ||
+      !businessData.shopAddress;
+
+    const idFile = validIdInput ? validIdInput.files[0] : null;
+    const shopFile = shopPhotoInput ? shopPhotoInput.files[0] : null;
+
+    // Verify both uploaded images
+    const idCheck = await verifyImageFile(idFile);
+    const shopCheck = await verifyImageFile(shopFile);
+
+    businessData.rejectionReason = !shopCheck.valid ? shopCheck.reason : idCheck.reason;
+
+    localStorage.setItem("marketlinkBusinessInfo", JSON.stringify(businessData));
+
+    // If either image fails verification, go to Verification Not Approved page
+    if (!idCheck.valid || !shopCheck.valid) {
+      window.location.href = "./verification-status.html";
+    } else {
+      // Both photos passed verification -> continue to Step 4
+      window.location.href = "./pickup-delivery.html";
+    }
   });
+  
 }
 // ==========================================
 // 3. PICKUP & DELIVERY PAGE CODE (Step 4 of 4)
