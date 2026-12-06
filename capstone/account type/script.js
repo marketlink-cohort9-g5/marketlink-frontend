@@ -1,4 +1,4 @@
-const form = document.querySelector("#signup-form");
+const form = document.querySelector("#create-account-form");
 const toast = document.querySelector("#toast");
 const typeToggle = document.querySelector("#type-toggle");
 const typeMenu = document.querySelector("#type-menu");
@@ -174,11 +174,24 @@ try {
 const requestedType = new URLSearchParams(location.search).get("type");
 if (requestedType) setAccountType(requestedType);
 
-const continueBtn = document.getElementById("continue-button");
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
 
-if (continueBtn) {
-  continueBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    window.location.href = "../../verify-method.html";
-  });
-}
+  // Run validation on every field and stop if any field has an error
+  const allValid = fields.map((input) => validateField(input)).every(Boolean);
+  if (!allValid) return;
+
+  // Save user data if needed
+  sessionStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({
+      accountType: form.elements.accountType.value,
+      fullName: form.elements.fullName.value,
+      email: form.elements.email.value,
+      phone: form.elements.phone.value,
+    })
+  );
+
+  // Navigate to the next page once all fields are valid
+  window.location.href = "../../verify-method.html";
+});
