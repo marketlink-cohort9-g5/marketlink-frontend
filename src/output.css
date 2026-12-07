@@ -24,6 +24,7 @@
     --color-blue-200: oklch(88.2% 0.059 254.128);
     --color-blue-300: oklch(80.9% 0.105 251.813);
     --color-blue-800: oklch(42.4% 0.199 265.638);
+    --color-indigo-100: oklch(93% 0.034 272.788);
     --color-slate-50: oklch(98.4% 0.003 247.858);
     --color-slate-100: oklch(96.8% 0.007 247.896);
     --color-slate-200: oklch(92.9% 0.013 255.508);
@@ -172,6 +173,7 @@
   }
   img, svg, video, canvas, audio, iframe, embed, object {
     display: block;
+    vertical-align: middle;
   }
   img, video {
     max-width: 100%;
@@ -627,11 +629,29 @@
   .max-w-4xl {
     max-width: var(--container-4xl);
   }
+  .max-w-25 {
+    max-width: calc(var(--spacing) * 25);
+  }
   .max-w-28 {
     max-width: calc(var(--spacing) * 28);
   }
+  .max-w-47 {
+    max-width: calc(var(--spacing) * 47);
+  }
+  .max-w-47\.5 {
+    max-width: calc(var(--spacing) * 47.5);
+  }
+  .max-w-53 {
+    max-width: calc(var(--spacing) * 53);
+  }
   .max-w-56 {
     max-width: calc(var(--spacing) * 56);
+  }
+  .max-w-73 {
+    max-width: calc(var(--spacing) * 73);
+  }
+  .max-w-92 {
+    max-width: calc(var(--spacing) * 92);
   }
   .max-w-135 {
     max-width: calc(var(--spacing) * 135);
@@ -1159,14 +1179,14 @@
   .bg-\[\#FFFBEB\] {
     background-color: #FFFBEB;
   }
+  .bg-\[\#\] {
+    background-color: #;
+  }
   .bg-amber-50 {
     background-color: var(--color-amber-50);
   }
   .bg-amber-100 {
     background-color: var(--color-amber-100);
-  }
-  .bg-black {
-    background-color: var(--color-black);
   }
   .bg-black {
     background-color: var(--color-black);
@@ -1432,6 +1452,9 @@
   .pb-\[60px\] {
     padding-bottom: 60px;
   }
+  .pl-2 {
+    padding-left: calc(var(--spacing) * 2);
+  }
   .pl-2\.5 {
     padding-left: calc(var(--spacing) * 2.5);
   }
@@ -1443,6 +1466,9 @@
   }
   .pl-6 {
     padding-left: calc(var(--spacing) * 6);
+  }
+  .pl-8 {
+    padding-left: calc(var(--spacing) * 8);
   }
   .pl-10 {
     padding-left: calc(var(--spacing) * 10);
@@ -1810,9 +1836,6 @@
     .hover\:bg-\[\#991B1B\]:hover {
       background-color: #991B1B;
     }
-    .hover\:bg-\[\#B91C1C\]:hover {
-      background-color: #B91C1C;
-    }
     .hover\:bg-\[\#D97706\]:hover {
       background-color: #D97706;
     }
@@ -2018,6 +2041,9 @@
       border-top-style: var(--tw-border-style);
       border-top-width: 1px;
     }
+    .max-\[680px\]\:px-2\.75 {
+      padding-inline: calc(var(--spacing) * 2.75);
+    }
     .max-\[680px\]\:px-3 {
       padding-inline: calc(var(--spacing) * 3);
     }
@@ -2204,6 +2230,12 @@
     }
     .sm\:p-7 {
       padding: calc(var(--spacing) * 7);
+    }
+    .sm\:px-3\.5 {
+      padding-inline: calc(var(--spacing) * 3.5);
+    }
+    .sm\:px-4\.5 {
+      padding-inline: calc(var(--spacing) * 4.5);
     }
     .sm\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
