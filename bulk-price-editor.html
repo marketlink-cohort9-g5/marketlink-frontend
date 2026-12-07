@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketLink — Bulk Price Editor</title>
+  <link rel="stylesheet" href="src/output.css" />
+</head>
+<body class="font-inter bg-[#F8FAFC] text-[#111827] min-h-screen flex flex-col">
+
+  
+  <header class="bg-white w-full border-b border-gray-200 sticky top-0 z-30">
+    <div class="max-w-360 mx-auto h-16 sm:h-20 px-4 sm:px-6 md:px-12 flex justify-between items-center gap-3">
+      <a href="index.html" class="shrink-0">
+        <img 
+          src="assets/Gemini_Generated_Image_vjnlfivjnlfivjnl 2.png" 
+          alt="MarketLink Logo" 
+          class="h-7 sm:h-11 w-auto object-contain" 
+        />
+      </a>
+
+      
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="dashboard.html" class="text-sm lg:text-base font-bold text-[#111827] hover:text-[#1D4ED8] transition">
+          Dashboard
+        </a>
+        <a href="products.html" class="text-sm lg:text-base font-bold text-[#1D4ED8]">
+          Products
+        </a>
+        <a href="orders.html" class="text-sm lg:text-base font-bold text-[#111827] hover:text-[#1D4ED8] transition">
+          Orders
+        </a>
+        <a href="account.html" class="inline-flex items-center gap-2 text-sm lg:text-base font-bold text-[#111827] hover:text-[#1D4ED8] transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" >
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+          My Account
+        </a>
+      </nav>
+
+      
+      <button 
+        type="button" 
+        onclick="toggleMobileNav()" 
+        aria-label="Toggle Menu"
+        class="md:hidden p-2 rounded-lg text-[#111827] hover:bg-gray-100 cursor-pointer"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    
+    <div id="mobile-nav" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-2">
+      <a href="dashboard.html" class="block py-2 text-sm font-bold text-[#111827]">Dashboard</a>
+      <a href="products.html" class="block py-2 text-sm font-bold text-[#1D4ED8]">Products</a>
+      <a href="orders.html" class="block py-2 text-sm font-bold text-[#111827]">Orders</a>
+      <a href="account.html" class="block py-2 text-sm font-bold text-[#111827]">My Account</a>
+    </div>
+  </header>
+
+  
+  <main class="flex-1 max-w-360 w-full mx-auto px-4 sm:px-6 md:px-12 py-6 sm:py-8 space-y-5">
+
+    
+    <div>
+      <a href="products.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1D4ED8] hover:underline">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        Back to Products
+      </a>
+    </div>
+
+    
+    <section class="bg-[#EEF2FF]/70 rounded-xl px-5 sm:px-6 py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-[#111827]">Bulk Price Editor</h1>
+        <p class="text-xs sm:text-sm font-medium text-[#475569] mt-1">
+          Update wholesale prices, minimum order quantities, and stock across multiple FMCG products at once.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <button 
+          type="button" 
+          onclick="discardBulkChanges()" 
+          class="bg-white hover:bg-[#EEF2FF] border border-[#1D4ED8] text-[#1D4ED8] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition cursor-pointer"
+        >
+          Discard Changes
+        </button>
+
+        <button 
+          type="button" 
+          onclick="publishBulkChanges()" 
+          class="bg-[#1D4ED8] hover:bg-blue-800 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-lg shadow-xs transition cursor-pointer"
+        >
+          Save &amp; Publish all Changes
+        </button>
+      </div>
+    </section>
+
+    
+    <section class="bg-white border border-gray-200/80 rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 shadow-2xs">
+      <div class="flex flex-col sm:flex-row gap-3 flex-1">
+        
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/>
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input
+            id="bulk-search"
+            type="text"
+            oninput="renderBulkTable()"
+            placeholder="Search by product name, brand, or SKU..."
+            class="w-full bg-white border border-gray-300 focus:border-[#1D4ED8] rounded-lg pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[#111827] placeholder-[#64748B] focus:outline-none transition"
+          />
+        </div>
+
+        
+        <select
+          id="bulk-category"
+          onchange="renderBulkTable()"
+          aria-label="Filter by Category"
+          class="bg-white border border-gray-300 focus:border-[#1D4ED8] rounded-lg px-4 py-2.5 text-xs sm:text-sm font-medium text-[#111827] focus:outline-none cursor-pointer sm:w-48"
+        >
+          <option value="All">All Categories</option>
+          <option value="Noodles & Pasta">Noodles &amp; Pasta</option>
+          <option value="Grains & Rice">Grains &amp; Rice</option>
+          <option value="Dairy & Beverages">Dairy &amp; Beverages</option>
+          <option value="Cooking Oil">Cooking Oil</option>
+          <option value="Grains & Sugar">Grains &amp; Sugar</option>
+        </select>
+      </div>
+
+      
+      <div class="bg-[#EEF2FF]/80 rounded-lg px-3.5 py-2 flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
+        <label for="bulk-percent-input" class="text-xs font-bold text-[#111827] whitespace-nowrap">
+          Apply % to selected
+        </label>
+        <div class="relative w-24">
+          <input
+            id="bulk-percent-input"
+            type="number"
+            step="any"
+            placeholder="e.g. 5"
+            class="w-full bg-white border border-gray-300 focus:border-[#1D4ED8] rounded-md pl-2.5 pr-6 py-1.5 text-xs font-semibold text-[#111827] placeholder-[#64748B] focus:outline-none"
+          />
+          <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#64748B]">%</span>
+        </div>
+        <button
+          type="button"
+          onclick="applyPercentToSelected()"
+          class="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold text-xs px-4 py-1.5 rounded-md shadow-2xs transition cursor-pointer"
+        >
+          Apply
+        </button>
+      </div>
+    </section>
+
+    
+    <section class="bg-white border border-gray-200/80 rounded-xl overflow-hidden shadow-2xs">
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[900px] text-left border-collapse">
+          <thead>
+            <tr class="bg-[#EEF2FF]/70 text-[#475569] text-[11px] font-bold uppercase tracking-wider border-b border-gray-200/80">
+              <th class="py-3.5 pl-6 pr-2 w-10 text-center">
+                <input
+                  id="select-all-checkbox"
+                  type="checkbox"
+                  onchange="toggleSelectAll(this.checked)"
+                  aria-label="Select all products"
+                  class="w-4 h-4 rounded border-gray-300 text-[#1D4ED8] accent-[#1D4ED8] cursor-pointer"
+                />
+              </th>
+              <th class="py-3.5 px-3">Product</th>
+              <th class="py-3.5 px-3">Category</th>
+              <th class="py-3.5 px-3 text-right">Current Price (₦)</th>
+              <th class="py-3.5 px-4">New Price (₦)</th>
+              <th class="py-3.5 px-3">MOQ</th>
+              <th class="py-3.5 px-3">Available Stock</th>
+              <th class="py-3.5 pl-3 pr-6">Status</th>
+            </tr>
+          </thead>
+          <tbody id="bulk-tbody" class="divide-y divide-gray-100 text-xs sm:text-sm">
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    
+    <section class="bg-white border border-gray-200/80 rounded-xl px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-2xs">
+      <div class="flex items-center gap-2.5">
+        <span id="modified-dot" class="w-2.5 h-2.5 rounded-full bg-[#F59E0B] shrink-0"></span>
+        <p id="modified-count-text" class="text-xs sm:text-sm font-bold text-[#111827]">3 products modified</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button 
+          type="button" 
+          onclick="discardBulkChanges()" 
+          class="bg-white hover:bg-[#EEF2FF] border border-[#1D4ED8] text-[#1D4ED8] font-bold text-xs sm:text-sm px-5 py-2.5 rounded-lg transition cursor-pointer"
+        >
+          Discard Changes
+        </button>
+
+        <button 
+          type="button" 
+          onclick="publishBulkChanges()" 
+          class="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-lg shadow-xs transition cursor-pointer"
+        >
+          Save &amp; Publish All Changes
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  
+  <div id="bulk-saved-modal" onclick="closeBulkSavedModal()" class="hidden fixed inset-0 z-60 bg-black/50 backdrop-blur-2xs flex items-center justify-center p-4 cursor-pointer">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-xs sm:max-w-sm rounded-2xl shadow-xl border border-gray-200 px-6 py-8 text-center cursor-default">
+      <div class="w-12 h-12 rounded-full bg-[#1D4ED8] text-white flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <h3 class="mt-4 text-lg font-bold text-[#111827]">Changes Published!</h3>
+      <p id="bulk-saved-subtitle" class="mt-1.5 text-xs sm:text-sm font-medium text-[#475569] leading-relaxed">
+        Your updated wholesale prices and stock quantities are now live for retailers.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const bulkItems = [
+      {
+        sku: 'IND-CHK-70',
+        name: 'Indomie Chicken 70g (Carton of 40)',
+        brand: 'Indomie',
+        category: 'Noodles & Pasta',
+        currentPrice: 8400,
+        newPrice: 8600,
+        origMoq: 5,
+        moq: 5,
+        origStock: 140,
+        stock: 140,
+        status: 'In Stock',
+        selected: true
+      },
+      {
+        sku: 'GPR-50K-02',
+        name: 'Golden Penny Rice 50kg',
+        brand: 'Golden Penny',
+        category: 'Grains & Rice',
+        currentPrice: 76500,
+        newPrice: 76500,
+        origMoq: 2,
+        moq: 2,
+        origStock: 38,
+        stock: 38,
+        status: 'In Stock',
+        selected: false
+      },
+      {
+        sku: 'PKM-160-24',
+        name: 'Peak Evaporated Milk 160g (Carton of 24)',
+        brand: 'Peak',
+        category: 'Dairy & Beverages',
+        currentPrice: 18200,
+        newPrice: 18500,
+        origMoq: 3,
+        moq: 3,
+        origStock: 6,
+        stock: 6,
+        status: 'Low Stock',
+        selected: true
+      },
+      {
+        sku: 'DKO-25L-01',
+        name: "Devon King's Vegetable Oil 25L",
+        brand: "Devon King's",
+        category: 'Cooking Oil',
+        currentPrice: 42000,
+        newPrice: 42000,
+        origMoq: 2,
+        moq: 2,
+        origStock: 25,
+        stock: 25,
+        status: 'In Stock',
+        selected: false
+      },
+      {
+        sku: 'DGS-50K-01',
+        name: 'Dangote Sugar 50kg',
+        brand: 'Dangote',
+        category: 'Grains & Sugar',
+        currentPrice: 68000,
+        newPrice: 67500,
+        origMoq: 2,
+        moq: 2,
+        origStock: 4,
+        stock: 4,
+        status: 'Low Stock',
+        selected: true
+      },
+      {
+        sku: 'MIL-500-12',
+        name: 'Milo 500g Refill (Carton of 12)',
+        brand: 'Milo',
+        category: 'Dairy & Beverages',
+        currentPrice: 31500,
+        newPrice: 31500,
+        origMoq: 2,
+        moq: 2,
+        origStock: 0,
+        stock: 0,
+        status: 'Draft',
+        selected: false
+      }
+    ];
+
+    let bulkSavedTimer = null;
+
+    function toggleMobileNav() {
+      document.getElementById('mobile-nav').classList.toggle('hidden');
+    }
+
+    function formatNaira(amount) {
+      return '₦' + Number(amount).toLocaleString('en-NG');
+    }
+
+    function getStatusBadgeHTML(status) {
+      switch (status) {
+        case 'In Stock':
+          return `<span class="inline-block bg-[#DBEAFE] text-[#1D4ED8] text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">In Stock</span>`;
+        case 'Low Stock':
+          return `<span class="inline-block bg-[#FDE6C4] text-[#9A3412] text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">Low Stock</span>`;
+        case 'Draft':
+          return `<span class="inline-block bg-[#EEF2FF] text-[#475569] text-xs font-semibold px-3.5 py-1 rounded-full whitespace-nowrap">Draft</span>`;
+        default:
+          return `<span class="inline-block bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">${status}</span>`;
+      }
+    }
+
+    function getDeltaPillHTML(item) {
+      const diff = Number(item.newPrice) - Number(item.currentPrice);
+      if (!diff || isNaN(diff)) return '';
+      if (diff > 0) {
+        return `
+          <span class="inline-flex flex-col items-center justify-center bg-[#DBEAFE] text-[#1D4ED8] font-bold text-[10px] leading-tight px-2.5 py-1 rounded-full whitespace-nowrap">
+            <span>+</span>
+            <span>₦${diff.toLocaleString('en-NG')}</span>
+          </span>
+        `;
+      }
+      return `
+        <span class="inline-flex flex-col items-center justify-center bg-[#FEE2E2] text-[#DC2626] font-bold text-[10px] leading-tight px-2.5 py-1 rounded-full whitespace-nowrap">
+          <span>-</span>
+          <span>₦${Math.abs(diff).toLocaleString('en-NG')}</span>
+        </span>
+      `;
+    }
+
+    function isItemModified(item) {
+      return (
+        Number(item.newPrice) !== Number(item.currentPrice) ||
+        Number(item.moq) !== Number(item.origMoq) ||
+        Number(item.stock) !== Number(item.origStock)
+      );
+    }
+
+    function updateModifiedFooter() {
+      const modifiedCount = bulkItems.filter(isItemModified).length;
+      const dot = document.getElementById('modified-dot');
+      const label = document.getElementById('modified-count-text');
+
+      if (modifiedCount === 0) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-gray-300 shrink-0';
+        label.textContent = '0 products modified';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-[#F59E0B] shrink-0';
+        label.textContent = `${modifiedCount} ${modifiedCount === 1 ? 'product' : 'products'} modified`;
+      }
+    }
+
+    function renderBulkTable() {
+      const query = document.getElementById('bulk-search').value.trim().toLowerCase();
+      const selectedCategory = document.getElementById('bulk-category').value;
+      const tbody = document.getElementById('bulk-tbody');
+
+      const filtered = bulkItems
+        .map((item, idx) => ({ ...item, idx }))
+        .filter(item => {
+          const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
+          const matchesQuery = !query ||
+            item.name.toLowerCase().includes(query) ||
+            item.brand.toLowerCase().includes(query) ||
+            item.sku.toLowerCase().includes(query);
+          return matchesCat && matchesQuery;
+        });
+
+      const allChecked = filtered.length > 0 && filtered.every(item => item.selected);
+      document.getElementById('select-all-checkbox').checked = allChecked;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-12 px-6 text-center text-sm font-medium text-[#475569]">
+              No products match your search or category filter.
+            </td>
+          </tr>
+        `;
+        updateModifiedFooter();
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-gray-50/70 transition">
+          <td class="py-4 pl-6 pr-2 text-center">
+            <input
+              type="checkbox"
+              ${item.selected ? 'checked' : ''}
+              onchange="toggleRowSelect(${item.idx}, this.checked)"
+              aria-label="Select ${item.name}"
+              class="w-4 h-4 rounded border-gray-300 text-[#1D4ED8] accent-[#1D4ED8] cursor-pointer"
+            />
+          </td>
+
+          <td class="py-4 px-3 max-w-56">
+            <p class="font-bold text-[#111827] leading-snug">${item.name}</p>
+            <p class="text-[11px] font-medium text-[#64748B]">SKU: ${item.sku}</p>
+          </td>
+
+          <td class="py-4 px-3 text-xs font-medium text-[#475569] max-w-28 leading-snug">
+            ${item.category}
+          </td>
+
+          <td class="py-4 px-3 text-right font-medium text-[#475569] whitespace-nowrap">
+            ${formatNaira(item.currentPrice)}
+          </td>
+
+          <td class="py-4 px-4 whitespace-nowrap">
+            <div class="inline-flex items-center gap-2">
+              <input
+                type="number"
+                min="0"
+                value="${item.newPrice}"
+                oninput="handleNewPriceInput(${item.idx}, this.value)"
+                aria-label="New price for ${item.name}"
+                class="w-24 bg-white border border-gray-300 focus:border-[#1D4ED8] rounded-md px-3 py-1.5 text-xs sm:text-sm font-bold text-[#111827] focus:outline-none"
+              />
+              <span id="delta-slot-${item.idx}">${getDeltaPillHTML(item)}</span>
+            </div>
+          </td>
+
+          <td class="py-4 px-3 whitespace-nowrap">
+            <input
+              type="number"
+              min="1"
+              value="${item.moq}"
+              oninput="handleMoqInput(${item.idx}, this.value)"
+              aria-label="MOQ for ${item.name}"
+              class="w-16 bg-white border border-gray-300 focus:border-[#1D4ED8] rounded-md px-2.5 py-1.5 text-xs sm:text-sm font-medium text-[#111827] focus:outline-none"
+            />
+          </td>
+
+          <td class="py-4 px-3 whitespace-nowrap">
+            <input
+              type="number"
+              min="0"
+              value="${item.stock}"
+              oninput="handleStockInput(${item.idx}, this.value)"
+              aria-label="Available stock for ${item.name}"
+              class="w-20 bg-white border border-gray-300 focus:border-[#1D4ED8] rounded-md px-2.5 py-1.5 text-xs sm:text-sm font-medium text-[#111827] focus:outline-none"
+            />
+          </td>
+
+          <td class="py-4 pl-3 pr-6 whitespace-nowrap">
+            ${getStatusBadgeHTML(item.status)}
+          </td>
+        </tr>
+      `).join('');
+
+      updateModifiedFooter();
+    }
+
+    function toggleRowSelect(idx, checked) {
+      bulkItems[idx].selected = checked;
+      updateModifiedFooter();
+    }
+
+    function toggleSelectAll(checked) {
+      const query = document.getElementById('bulk-search').value.trim().toLowerCase();
+      const selectedCategory = document.getElementById('bulk-category').value;
+
+      bulkItems.forEach(item => {
+        const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
+        const matchesQuery = !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.brand.toLowerCase().includes(query) ||
+          item.sku.toLowerCase().includes(query);
+        if (matchesCat && matchesQuery) {
+          item.selected = checked;
+        }
+      });
+
+      renderBulkTable();
+    }
+
+    function handleNewPriceInput(idx, val) {
+      bulkItems[idx].newPrice = Number(val) || 0;
+      const slot = document.getElementById(`delta-slot-${idx}`);
+      if (slot) slot.innerHTML = getDeltaPillHTML(bulkItems[idx]);
+      updateModifiedFooter();
+    }
+
+    function handleMoqInput(idx, val) {
+      bulkItems[idx].moq = Number(val) || 1;
+      updateModifiedFooter();
+    }
+
+    function handleStockInput(idx, val) {
+      bulkItems[idx].stock = Number(val) || 0;
+      updateModifiedFooter();
+    }
+
+    function applyPercentToSelected() {
+      const pct = parseFloat(document.getElementById('bulk-percent-input').value);
+      if (isNaN(pct)) return;
+
+      bulkItems.forEach(item => {
+        if (item.selected) {
+          item.newPrice = Math.round(item.currentPrice * (1 + pct / 100));
+        }
+      });
+
+      renderBulkTable();
+    }
+
+    function discardBulkChanges() {
+      bulkItems.forEach(item => {
+        item.newPrice = item.currentPrice;
+        item.moq = item.origMoq;
+        item.stock = item.origStock;
+        item.selected = false;
+      });
+      document.getElementById('bulk-percent-input').value = '';
+      renderBulkTable();
+    }
+
+    function publishBulkChanges() {
+      const modifiedCount = bulkItems.filter(isItemModified).length;
+
+      bulkItems.forEach(item => {
+        item.currentPrice = item.newPrice;
+        item.origMoq = item.moq;
+        item.origStock = item.stock;
+        item.selected = false;
+      });
+
+      renderBulkTable();
+
+      document.getElementById('bulk-saved-subtitle').textContent = modifiedCount > 0
+        ? `${modifiedCount} ${modifiedCount === 1 ? 'product has' : 'products have'} been updated and published to your wholesale catalogue.`
+        : 'Your wholesale prices and stock quantities are up to date.';
+      document.getElementById('bulk-saved-modal').classList.remove('hidden');
+
+      clearTimeout(bulkSavedTimer);
+      bulkSavedTimer = setTimeout(closeBulkSavedModal, 2200);
+    }
+
+    function closeBulkSavedModal() {
+      clearTimeout(bulkSavedTimer);
+      document.getElementById('bulk-saved-modal').classList.add('hidden');
+    }
+
+    renderBulkTable();
+  </script>
+
+</body>
+</html>
