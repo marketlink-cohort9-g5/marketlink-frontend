@@ -54,14 +54,56 @@ if (createAccountBtn) {
 if (wholesalerBtn) {
   wholesalerBtn.addEventListener("click", () => {
     localStorage.setItem("selectedRole", "wholesaler");
-    window.location.href = accountTypePath;
+    window.location.href = "./homepage.html";
   });
 }
 
 if (retailerBtn) {
   retailerBtn.addEventListener("click", () => {
     localStorage.setItem("selectedRole", "retailer");
-    window.location.href = accountTypePath;
+    window.location.href = "./homepage.html";
+  });
+}
+// 5. LOGIN PAGE (login.html)
+const loginForm = document.getElementById("login-form");
+
+if (loginForm) {
+  const pinBoxes = document.querySelectorAll(".pin-box");
+
+  // Auto-advance focus across the 4 PIN boxes
+  pinBoxes.forEach((box, index) => {
+    box.addEventListener("input", () => {
+      // Allow numbers only
+      box.value = box.value.replace(/[^0-9]/g, "");
+      if (box.value.length === 1 && index < pinBoxes.length - 1) {
+        pinBoxes[index + 1].focus();
+      }
+    });
+
+    // Move focus back on Backspace
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "Backspace" && box.value === "" && index > 0) {
+        pinBoxes[index - 1].focus();
+      }
+    });
+  });
+
+  // Handle Log In submission
+  loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const identifier = document.getElementById("login-identifier").value.trim();
+    const enteredPin = Array.from(pinBoxes).map((box) => box.value).join("");
+
+    if (!identifier || enteredPin.length < 4) {
+      alert("Please enter your phone/email and all 4 digits of your PIN.");
+      return;
+    }
+
+    localStorage.setItem("marketlinkLoggedInUser", identifier);
+
+    // Redirect to Verified Wholesaler or Orders dashboard
+    window.location.href = "./capstone/verified-wholesaler/verified wholesaler.html";
   });
 }
 // --- BUSINESS DETAILS PAGE (Step 3 of 4) ---
