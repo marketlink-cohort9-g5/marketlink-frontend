@@ -172,7 +172,6 @@
   }
   img, svg, video, canvas, audio, iframe, embed, object {
     display: block;
-    vertical-align: middle;
   }
   img, video {
     max-width: 100%;
@@ -1095,9 +1094,6 @@
   }
   .bg-\[\#FFFBEB\] {
     background-color: #FFFBEB;
-  }
-  .bg-\[\#\] {
-    background-color: #;
   }
   .bg-amber-100 {
     background-color: var(--color-amber-100);
