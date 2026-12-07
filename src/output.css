@@ -1690,6 +1690,9 @@
   .text-\[\#DC2626\] {
     color: #DC2626;
   }
+  .text-\[rgb\(17\,24\,39\)\] {
+    color: rgb(17,24,39);
+  }
   .text-amber-800 {
     color: var(--color-amber-800);
   }
