@@ -103,7 +103,7 @@ if (loginForm) {
     localStorage.setItem("marketlinkLoggedInUser", identifier);
 
     // Redirect to Verified Wholesaler or Orders dashboard
-    window.location.href = "./capstone/verified-wholesaler/verified wholesaler.html";
+    window.location.href = "./wholesaler dashboard.html";
   });
 }
 // =========================================================
@@ -483,4 +483,31 @@ if (resubmitBtn) {
       window.location.href = "./pickup-delivery.html";
     });
   }
+}
+// 7. WHOLESALER DASHBOARD (wholesaler-dashboard.html)
+const dashboardSubtitle = document.getElementById("dashboard-store-subtitle");
+
+if (dashboardSubtitle) {
+  // 1. Load saved business name & stall address from Step 3 if available
+  const savedBusiness = JSON.parse(localStorage.getItem("marketlinkBusinessInfo"));
+  if (savedBusiness && savedBusiness.businessName) {
+    const locationPart = [savedBusiness.shopAddress, savedBusiness.marketArea]
+      .filter(Boolean)
+      .join(", ");
+    dashboardSubtitle.textContent = locationPart
+      ? `${savedBusiness.businessName} • ${locationPart}`
+      : savedBusiness.businessName;
+  }
+
+  // 2. Save the specific Order ID when "View Details" is clicked
+  const viewDetailLinks = document.querySelectorAll('a[href="./order-details.html"]');
+  viewDetailLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const row = link.closest("tr");
+      if (row) {
+        const orderId = row.querySelector("td").textContent.trim();
+        localStorage.setItem("selectedOrderId", orderId);
+      }
+    });
+  });
 }

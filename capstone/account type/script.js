@@ -158,6 +158,7 @@ form.addEventListener("submit", (event) => {
   document.querySelector("#step-label").textContent = "Step 2 of 4";
   document.querySelector("[role='progressbar']").setAttribute("aria-valuenow", "2");
   showToast(`Thanks, ${fullName.trim().split(/\s+/)[0]}! Step 1 is complete.`);
+window.location.href = `../../verify-method.html?type=${accountType}`
 });
 
 // ---------- Restore ----------
