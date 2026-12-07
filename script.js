@@ -54,14 +54,14 @@ if (createAccountBtn) {
 if (wholesalerBtn) {
   wholesalerBtn.addEventListener("click", () => {
     localStorage.setItem("selectedRole", "wholesaler");
-    window.location.href = accountTypePath;
+    window.location.href = "./capstone/account type/index.html";
   });
 }
 
 if (retailerBtn) {
   retailerBtn.addEventListener("click", () => {
     localStorage.setItem("selectedRole", "retailer");
-    window.location.href = accountTypePath;
+    window.location.href = "./capstone/account type/index.html";
   });
 }
 // --- BUSINESS DETAILS PAGE (Step 3 of 4) ---
