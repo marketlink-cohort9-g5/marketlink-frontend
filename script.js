@@ -106,6 +106,162 @@ if (loginForm) {
     window.location.href = "./capstone/verified-wholesaler/verified wholesaler.html";
   });
 }
+// =========================================================
+// 6. FORGOT PASSWORD / RESET PIN 4-STEP OVERLAY (login.html)
+// =========================================================
+const forgotPasswordBtn = document.getElementById("forgot-password-btn");
+
+if (forgotPasswordBtn) {
+  const forgotModal = document.getElementById("forgot-modal");
+  const closeForgotX = document.getElementById("close-forgot-x");
+  const backToLoginBtns = document.querySelectorAll(".back-to-login-btn");
+
+  const fpStep1 = document.getElementById("fp-step-1");
+  const fpStep2 = document.getElementById("fp-step-2");
+  const fpStep3 = document.getElementById("fp-step-3");
+  const fpStep4 = document.getElementById("fp-step-4");
+
+  const fpForm1 = document.getElementById("fp-form-1");
+  const fpForm2 = document.getElementById("fp-form-2");
+  const fpForm3 = document.getElementById("fp-form-3");
+
+  const changeNumberBtn = document.getElementById("change-number-btn");
+  const resendCodeBtn = document.getElementById("resend-code-btn");
+  const otpTimerEl = document.getElementById("otp-timer");
+
+  let countdownInterval;
+
+  // Helper to show only one step inside the modal
+  function showFpStep(stepToShow) {
+    [fpStep1, fpStep2, fpStep3, fpStep4].forEach((step) => {
+      step.classList.add("hidden");
+      step.classList.remove("flex");
+      step.style.display = "none";
+    });
+    stepToShow.classList.remove("hidden");
+    stepToShow.classList.add("flex");
+    stepToShow.style.display = "flex";
+  }
+
+  // Helper to auto-advance any group of digit inputs
+  function setupDigitBoxes(selector) {
+    const boxes = document.querySelectorAll(selector);
+    boxes.forEach((box, index) => {
+      box.addEventListener("input", () => {
+        box.value = box.value.replace(/[^0-9]/g, "");
+        if (box.value.length === 1 && index < boxes.length - 1) {
+          boxes[index + 1].focus();
+        }
+      });
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && box.value === "" && index > 0) {
+          boxes[index - 1].focus();
+        }
+      });
+    });
+    return boxes;
+  }
+
+  const otpBoxes = setupDigitBoxes(".otp-box");
+  const newPinBoxes = setupDigitBoxes(".new-pin-box");
+  const confirmPinBoxes = setupDigitBoxes(".confirm-pin-box");
+
+  // Start 45-second countdown timer for Step 2
+  function startOtpTimer() {
+    clearInterval(countdownInterval);
+    let seconds = 45;
+    otpTimerEl.textContent = `in 00:${seconds}`;
+
+    countdownInterval = setInterval(() => {
+      seconds--;
+      if (seconds <= 0) {
+        clearInterval(countdownInterval);
+        otpTimerEl.textContent = "";
+      } else {
+        otpTimerEl.textContent = `in 00:${seconds < 10 ? "0" + seconds : seconds}`;
+      }
+    }, 1000);
+  }
+
+  // Open modal at Step 1
+  forgotPasswordBtn.addEventListener("click", () => {
+    showFpStep(fpStep1);
+    forgotModal.classList.remove("hidden");
+    forgotModal.classList.add("flex");
+    forgotModal.style.display = "flex";
+  });
+
+  // Close modal helper
+  function closeForgotModal() {
+    clearInterval(countdownInterval);
+    forgotModal.classList.add("hidden");
+    forgotModal.classList.remove("flex");
+    forgotModal.style.display = "none";
+  }
+
+  if (closeForgotX) closeForgotX.addEventListener("click", closeForgotModal);
+  backToLoginBtns.forEach((btn) => btn.addEventListener("click", closeForgotModal));
+
+  // Step 1 Submit -> Go to Step 2 (Verification Code)
+  fpForm1.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const contactVal = document.getElementById("fp-contact").value.trim();
+    if (!contactVal) return;
+
+    document.getElementById("fp-sent-target").textContent = contactVal;
+    showFpStep(fpStep2);
+    startOtpTimer();
+    if (otpBoxes[0]) otpBoxes[0].focus();
+  });
+
+  // Change Number -> Go back to Step 1
+  if (changeNumberBtn) {
+    changeNumberBtn.addEventListener("click", () => {
+      clearInterval(countdownInterval);
+      showFpStep(fpStep1);
+    });
+  }
+  // Resend Code -> Restart timer
+  if (resendCodeBtn) {
+    resendCodeBtn.addEventListener("click", () => {
+      startOtpTimer();
+      alert("A new 6-digit verification code has been sent!");
+    });
+  }
+
+  // Step 2 Submit -> Go to Step 3 (Reset PIN)
+  fpForm2.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const enteredOtp = Array.from(otpBoxes).map((b) => b.value).join("");
+    if (enteredOtp.length < 6) {
+      alert("Please enter the complete 6-digit verification code.");
+      return;
+    }
+    clearInterval(countdownInterval);
+    showFpStep(fpStep3);
+    if (newPinBoxes[0]) newPinBoxes[0].focus();
+  });
+
+  // Step 3 Submit -> Validate matching 4-digit PINs -> Go to Step 4 (Success)
+  fpForm3.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const newPin = Array.from(newPinBoxes).map((b) => b.value).join("");
+    const confirmPin = Array.from(confirmPinBoxes).map((b) => b.value).join("");
+
+    if (newPin.length < 4 || confirmPin.length < 4) {
+      alert("Please enter all 4 digits for both PIN fields.");
+      return;
+    }
+
+    if (newPin !== confirmPin) {
+      alert("Your new PINs do not match. Please try again.");
+      return;
+    }
+
+    localStorage.setItem("marketlinkResetPin", newPin);
+    showFpStep(fpStep4);
+  });
+}
 // --- BUSINESS DETAILS PAGE (Step 3 of 4) ---
 const businessForm = document.getElementById("business-form");
 
