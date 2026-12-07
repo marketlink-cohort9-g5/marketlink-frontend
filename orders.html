@@ -8,7 +8,7 @@
 </head>
 <body class="font-inter bg-[#F8FAFC] text-[#111827] min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar (Authenticated Wholesaler Header) -->
+  
   <header class="bg-white w-full border-b border-gray-200 sticky top-0 z-30">
     <div class="max-w-360 mx-auto h-16 sm:h-20 px-4 sm:px-6 md:px-12 flex justify-between items-center gap-3">
       <a href="index.html" class="shrink-0">
@@ -19,7 +19,7 @@
         />
       </a>
 
-      <!-- Desktop Nav Links -->
+      
       <nav class="hidden md:flex items-center gap-8">
         <a href="dashboard.html" class="text-sm lg:text-base font-bold text-[#111827] hover:text-[#1D4ED8] transition">
           Dashboard
@@ -31,14 +31,14 @@
           Orders
         </a>
         <a href="account.html" class="inline-flex items-center gap-2 text-sm lg:text-base font-bold text-[#111827] hover:text-[#1D4ED8] transition">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" >
             <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
           </svg>
           My Account
         </a>
       </nav>
 
-      <!-- Mobile Menu Toggle -->
+      
       <button 
         type="button" 
         onclick="toggleMobileNav()" 
@@ -51,7 +51,7 @@
       </button>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
+    
     <div id="mobile-nav" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-2">
       <a href="dashboard.html" class="block py-2 text-sm font-bold text-[#111827]">Dashboard</a>
       <a href="products.html" class="block py-2 text-sm font-bold text-[#111827]">Products</a>
@@ -60,10 +60,10 @@
     </div>
   </header>
 
-  <!-- Main Content -->
+  
   <main class="flex-1 max-w-360 w-full mx-auto px-4 sm:px-6 md:px-12 py-6 sm:py-8 space-y-6">
 
-    <!-- Page Title Banner -->
+    
     <section class="bg-[#EEF2FF]/70 rounded-xl px-5 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
         <h1 class="text-2xl sm:text-3xl font-bold text-[#111827]">Orders</h1>
@@ -73,6 +73,13 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <a 
+          href="bulk-price-editor.html" 
+          class="inline-flex items-center gap-2 bg-white hover:bg-[#EEF2FF] border border-[#1D4ED8] text-[#1D4ED8] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition"
+        >
+          Bulk Price Editor
+        </a>
+
         <button 
           type="button" 
           onclick="refreshOrdersQueue(this)" 
@@ -97,9 +104,9 @@
       </div>
     </section>
 
-    <!-- 3 KPI Summary Cards -->
+    
     <section class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-      <!-- Pending Confirmation -->
+      
       <div class="bg-white border border-[#1D4ED8]/70 rounded-xl p-5 flex items-start justify-between shadow-2xs">
         <div>
           <p class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">Pending Confirmation</p>
@@ -113,7 +120,7 @@
         </div>
       </div>
 
-      <!-- Confirmed / Ready -->
+      
       <div class="bg-white border border-[#1D4ED8]/70 rounded-xl p-5 flex items-start justify-between shadow-2xs">
         <div>
           <p class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">Confirmed / Ready</p>
@@ -127,7 +134,7 @@
         </div>
       </div>
 
-      <!-- Completed This Week -->
+      
       <div class="bg-white border border-[#1D4ED8]/70 rounded-xl p-5 flex items-start justify-between shadow-2xs">
         <div>
           <p class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">Completed This Week</p>
@@ -142,10 +149,10 @@
       </div>
     </section>
 
-    <!-- Search & Filter Bar -->
+    
     <section class="bg-white border border-gray-200/80 rounded-xl p-4 sm:p-5 space-y-4 shadow-2xs">
       <div class="flex flex-col sm:flex-row gap-3">
-        <!-- Search Input -->
+        
         <div class="relative flex-1">
           <svg class="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="7"/>
@@ -160,7 +167,7 @@
           />
         </div>
 
-        <!-- Status Select -->
+        
         <select
           id="orders-status-select"
           onchange="selectFilterFromDropdown(this.value)"
@@ -176,13 +183,13 @@
         </select>
       </div>
 
-      <!-- 6 Queue Filter Pills -->
+      
       <div id="filter-pills" class="flex flex-wrap items-center gap-2">
-        <!-- Rendered dynamically by JS -->
+        
       </div>
     </section>
 
-    <!-- Orders Queue Table -->
+    
     <section class="bg-white border border-gray-200/80 rounded-xl overflow-hidden shadow-2xs">
       <div class="overflow-x-auto">
         <table class="w-full min-w-[820px] text-left border-collapse">
@@ -198,7 +205,7 @@
             </tr>
           </thead>
           <tbody id="orders-tbody" class="divide-y divide-gray-100 text-xs sm:text-sm">
-            <!-- Rendered dynamically by JS -->
+            
           </tbody>
         </table>
       </div>
