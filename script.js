@@ -511,3 +511,53 @@ if (dashboardSubtitle) {
     });
   });
 }
+// MY ACCOUNT PAGE (my-account.html)
+const openOrdersToggle = document.getElementById("open-orders-toggle");
+
+if (openOrdersToggle) {
+  const logoutBtn = document.getElementById("logout-btn");
+  const editHoursBtn = document.getElementById("edit-hours-btn");
+
+  // 1. Load saved business name & location from localStorage
+  const savedBusiness = JSON.parse(localStorage.getItem("marketlinkBusinessInfo"));
+  if (savedBusiness) {
+    const bizNameEl = document.getElementById("account-business-name");
+    const bizLocEl = document.getElementById("account-market-location");
+
+    if (savedBusiness.businessName && bizNameEl) {
+      bizNameEl.textContent = savedBusiness.businessName;
+    }
+    if (savedBusiness.shopAddress && bizLocEl) {
+      bizLocEl.textContent = `Jakande Market • ${savedBusiness.shopAddress}`;
+    }
+  }
+
+  // 2. Restore saved toggle state on page load
+  const savedStoreOpen = localStorage.getItem("marketlinkStoreOpen");
+  if (savedStoreOpen !== null) {
+    openOrdersToggle.checked = savedStoreOpen === "true";
+  }
+
+  // 3. Toggle "Open for Orders Today" status
+  openOrdersToggle.addEventListener("change", () => {
+    const isOpen = openOrdersToggle.checked;
+    localStorage.setItem("marketlinkStoreOpen", isOpen);
+    alert(isOpen ? "Your shop is now OPEN for orders today." : "Your shop is now PAUSED for orders today.");
+  });
+
+  // 4. Edit Business Hours button
+  if (editHoursBtn) {
+    editHoursBtn.addEventListener("click", () => {
+      window.location.href = "./pickup-delivery.html";
+    });
+  }
+
+
+// 5. Log Out button
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("marketlinkLoggedInUser");
+      window.location.href = "./logout.html";
+    });
+  }
+}

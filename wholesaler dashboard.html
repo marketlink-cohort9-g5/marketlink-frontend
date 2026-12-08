@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wholesaler Dashboard - MarketLink</title>
+  <title>Wholesaler Dashboard</title>
   <link href="./src/output.css" rel="stylesheet">
 </head>
 <body class="font-inter bg-[#F3F4F6] text-[#111827] min-h-screen flex flex-col">
@@ -21,7 +21,7 @@
         <a href="./wholesaler dashboard.html" class="text-[#1D4ED8] font-semibold">Dashboard</a>
         <a href="./products.html" class="hover:text-[#111827]">Products</a>
         <a href="./orders.html" class="hover:text-[#111827]">Orders</a>
-        <a href="#" class="flex items-center gap-1.5 text-[#111827] font-semibold hover:text-[#1D4ED8]">
+        <a href="./my-account.html" class="flex items-center gap-1.5 text-[#111827] font-semibold hover:text-[#1D4ED8]">
           <span>&#128100;</span>
           <span>My Account</span>
         </a>
@@ -109,6 +109,7 @@
             View All Orders &rarr;
           </a>
         </div>
+        
 
         <!-- Responsive Table Wrapper -->
         <div class="overflow-x-auto">
@@ -185,3 +186,112 @@
                   <span class="bg-[#DBEAFE] text-[#1D4ED8] text-[11px] font-semibold px-2.5 py-1 rounded-full">
                     Ready for Pickup
                   </span>
+                </td>
+                <td class="py-3.5 pl-3 text-right">
+                  <a href="./order-details.html" class="inline-block px-3 py-1.5 border border-gray-300 rounded-md text-[#111827] font-medium hover:bg-gray-100">
+                    View Details
+                  </a>
+                </td>
+              </tr>
+                <!-- Row 4 -->
+                <tr class="hover:bg-gray-50">
+                    <td class="py-3.5 pr-3 font-semibold text-[#1D4ED8]">#ML-4088</td>
+                <td class="py-3.5 px-3">
+                  <p class="font-semibold text-[rgb(17,24,39)]">Alhaja Kuburat Stores</p>
+                  <p class="text-[11px] text-[#475569]">Sangotedo</p>
+                </td>
+                <td class="py-3.5 px-3 text-[#475569] max-w-[180px]">
+                  Golden Penny Rice 50kg (4bags), Indomie Hungryman(20 ctns)
+                </td>
+                <td class="py-3.5 px-3 font-bold text-[#111827]">&#8358;495,000</td>
+                <td class="py-3.5 px-3">
+                  <span class="bg-[#DBEAFE] text-[#1D4ED8] text-[11px] font-semibold px-2.5 py-1 rounded-full">
+                    Ready for Pickup
+                  </span>
+                </td>
+                <td class="py-3.5 pl-3 text-right">
+                  <a href="./order-details.html" class="inline-block px-3 py-1.5 border border-gray-300 rounded-md text-[#111827] font-medium hover:bg-gray-100">
+                    View Details
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+        <!-- Right Column (1/3 width): Top-Moving Products + Low Stock Alert -->
+      <div class="flex flex-col gap-6">
+
+        <!-- Top-Moving FMCG Products Card -->
+        <div class="bg-white border border-gray-200 rounded-xl p-6">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-gray-100">
+            <h2 class="text-sm font-bold text-[#111827]">Top-Moving FMCG Products</h2>
+            <span class="text-[#1D4ED8] font-bold text-sm">&#8599;</span>
+          </div>
+
+          <div class="divide-y divide-gray-100 text-xs">
+            <div class="py-3 flex items-center justify-between">
+              <div>
+                <p class="font-semibold text-[#111827]">Indomie Hungryman</p>
+                <p class="text-[11px] text-[#475569]">75 ctns sold today</p>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-[#111827]">&#8358;11,500</p>
+                <p class="text-[11px] text-[#15803D] font-medium">48 ctns left</p>
+              </div>
+            </div>
+
+            <div class="py-3 flex items-center justify-between">
+              <div>
+                <p class="font-semibold text-[#111827]">Golden Penny Rice 50kg</p>
+                <p class="text-[11px] text-[#475569]">18 bags sold today</p>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-[#111827]">&#8358;78,000</p>
+                <p class="text-[11px] text-[#15803D] font-medium">22 bags left</p>
+              </div>
+            </div>
+
+            <div class="py-3 flex items-center justify-between">
+              <div>
+                <p class="font-semibold text-[#111827]">Devon King's Oil 25L</p>
+                <p class="text-[11px] text-[#475569]">14 kegs sold today</p>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-[#111827]">&#8358;42,500</p>
+                <p class="text-[11px] text-[#D97706] font-medium">6 kegs left</p>
+              </div>
+            </div>
+
+            <div class="pt-3 flex items-center justify-between">
+              <div>
+                <p class="font-semibold text-[#111827]">Dangote Sugar 50kg</p>
+                <p class="text-[11px] text-[#475569]">2 bags sold today</p>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-[#111827]">&#8358;50,000</p>
+                <p class="text-[11px] text-[#15803D] font-medium">19 bags left</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Low Stock & Price Freshness Alert Card -->
+        <div class="bg-[#FFFBEB] border border-[#FDE68A] rounded-xl p-5">
+          <div class="flex items-start gap-2.5 mb-3">
+            <span class="text-[#D97706] font-bold text-base leading-none">&#9888;</span>
+            <div>
+              <h3 class="text-xs font-bold text-[#111827]">Low Stock &amp; Price Freshness</h3>
+              <p class="text-[11px] text-[#475569] mt-1 leading-relaxed">
+                Confirm your prices to keep your listings fresh.
+              </p>
+            </div>
+          </div>
+
+          <a href="./bulk-price-editor.html" class="block w-full text-center bg-[#F59E0B] hover:bg-[#D97706] text-white text-xs font-semibold py-2.5 rounded-lg transition">
+            Update Prices
+          </a>
+        </div>
+
+      </div>
+                    
