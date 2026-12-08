@@ -262,6 +262,20 @@ if (forgotPasswordBtn) {
     showFpStep(fpStep4);
   });
 }
+// Auto-open the Forgot/Reset PIN modal if coming from My Account (?reset=true)
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get("reset") === "true") {
+    const openFpTrigger = document.getElementById("forgot-password-btn") || document.querySelector('[href="#forgot-password"]');
+    if (openFpTrigger) {
+      openFpTrigger.click();
+    } else if (typeof fpModal !== "undefined" && fpModal) {
+      fpModal.classList.remove("hidden");
+      fpModal.classList.add("flex");
+      if (typeof showFpStep === "function" && typeof fpStep1 !== "undefined") {
+        showFpStep(fpStep1);
+      }
+    }
+  }
 // --- BUSINESS DETAILS PAGE (Step 3 of 4) ---
 const businessForm = document.getElementById("business-form");
 
