@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Products - MarketLink</title>
+  <link href="./src/output.css" rel="stylesheet">
+</head>
+<body class="font-inter bg-[#F3F4F6] text-[#111827] min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-white w-full border-b border-gray-200">
+    <div class="max-w-[1440px] mx-auto h-20 px-6 md:px-16 flex justify-between items-center">
+      <a href="./index.html" class="flex items-center gap-2">
+        <img src="./assets/Gemini_Generated_Image_vjnlfivjnlfivjnl 2.png" alt="MarketLink Logo" class="h-10 w-auto object-contain">
+      </a>
+
+      <nav class="flex items-center gap-6 md:gap-8 text-sm font-medium text-[#475569]">
+        <a href="./wholesaler dashboard.html" class="hover:text-[#111827]">Dashboard</a>
+        <a href="./products.html" class="text-[#1D4ED8] font-semibold">Products</a>
+        <a href="./orders.html" class="hover:text-[#111827]">Orders</a>
+        <a href="./my-account.html" class="hover:text-[#111827] flex items-center gap-1.5">
+          <span>&#128100;</span>
+          <span>My Account</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-[1200px] mx-auto w-full px-6 py-8 flex-1">
+
+    <!-- Dismissible Blue Alert Banner: Product Published! -->
+    <div id="published-banner" class="bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl p-4 mb-6 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-9 h-9 rounded-full bg-[#1D4ED8] text-white flex items-center justify-center font-bold shrink-0">
+          &#10003;
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-sm font-bold text-[#111827]">Product Published!</h2>
+            <span class="text-xs font-semibold text-[#1D4ED8] flex items-center gap-1">
+              <span>&#9679;</span> Verified Wholesaler
+            </span>
+          </div>
+          <p class="text-xs text-[#475569] mt-0.5">
+            Your product is now live and visible to retailers on MarketLink.
+          </p>
+        </div>
+      </div>
+
+      <button type="button" id="close-published-banner" class="text-gray-400 hover:text-gray-700 text-lg font-bold px-2 cursor-pointer">
+        &times;
+      </button>
+    </div>
+
+    <!-- Page Title & Add New Product Button -->
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold text-[#111827]">Your Products</h1>
+        <p class="text-xs md:text-sm text-[#475569] mt-1">
+          Manage your listed wholesale products, prices, and stock availability.
+        </p>
+      </div>
+
+      <button type="button" id="add-new-product-btn" class="bg-[#F59E0B] hover:bg-[#D97706] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition cursor-pointer flex items-center gap-2">
+        <span>+</span>
+        <span>Add New Product</span>
+      </button>
+    </div>
+
+    <!-- 3 Summary Metric Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+      <!-- Card 1: Total Published -->
+      <div class="bg-white border border-gray-200 rounded-xl p-5 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">TOTAL PUBLISHED</p>
+          <p id="stat-total" class="text-3xl font-bold text-[#111827] my-1">6</p>
+          <p class="text-xs font-medium text-[#1D4ED8]">Active catalogue SKUs</p>
+        </div>
+        <div class="w-11 h-11 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center text-lg">
+          &#128230;
+        </div>
+      </div>
+      <!-- Card 2: In Stock -->
+      <div class="bg-white border border-gray-200 rounded-xl p-5 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">IN STOCK</p>
+          <p id="stat-instock" class="text-3xl font-bold text-[#111827] my-1">5</p>
+          <p class="text-xs font-medium text-[#15803D]">Ready for immediate order</p>
+        </div>
+        <div class="w-11 h-11 rounded-lg bg-[#DCFCE7] text-[#15803D] flex items-center justify-center text-lg">
+          &#128200;
+        </div>
+      </div>
+
+      <!-- Card 3: Drafts -->
+      <div class="bg-white border border-gray-200 rounded-xl p-5 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">DRAFTS</p>
+          <p id="stat-drafts" class="text-3xl font-bold text-[#111827] my-1">1</p>
+          <p class="text-xs font-medium text-[#D97706]">Pending publication</p>
+        </div>
+        <div class="w-11 h-11 rounded-lg bg-[#FEF3C7] text-[#D97706] flex items-center justify-center text-lg">
+          &#128221;
+        </div>
+      </div>
+    </div>
+
+    <!-- Search & Status Filter Bar -->
+    <div class="bg-white border border-gray-200 rounded-xl p-4 mb-5 flex flex-col gap-4">
+      <div class="flex flex-col md:flex-row gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm">&#128269;</span>
+          <input 
+            type="text" 
+            id="product-search-input" 
+            placeholder="Search your products by name or brand..." 
+            class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-200 text-xs text-[#111827] focus:outline-none focus:border-[#1D4ED8]"
+          >
+        </div>
+
+        <!-- Status Dropdown -->
+        <select id="status-filter-select" class="px-4 py-2.5 rounded-lg border border-gray-200 text-xs font-medium text-[#111827] bg-white focus:outline-none focus:border-[#1D4ED8]">
+          <option value="ALL">All Status</option>
+          <option value="In Stock">In Stock</option>
+          <option value="Low Stock">Low Stock</option>
+          <option value="Draft">Draft</option>
+        </select>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="category-pills" class="flex flex-wrap items-center gap-2 text-xs font-medium">
+        <button type="button" data-category="ALL" class="cat-pill px-3.5 py-1.5 rounded-full bg-[#1D4ED8] text-white font-semibold cursor-pointer">All (6)</button>
+        <button type="button" data-category="Beverages" class="cat-pill px-3.5 py-1.5 rounded-full text-[#475569] hover:bg-gray-100 cursor-pointer">Beverages</button>
+        <button type="button" data-category="Detergent" class="cat-pill px-3.5 py-1.5 rounded-full text-[#475569] hover:bg-gray-100 cursor-pointer">Detergent</button>
+        <button type="button" data-category="Grains & Rice" class="cat-pill px-3.5 py-1.5 rounded-full text-[#475569] hover:bg-gray-100 cursor-pointer">Grains &amp; Rice</button>
+        <button type="button" data-category="Noodles" class="cat-pill px-3.5 py-1.5 rounded-full text-[#475569] hover:bg-gray-100 cursor-pointer">Noodles</button>
+        <button type="button" data-category="Cereals" class="cat-pill px-3.5 py-1.5 rounded-full text-[#475569] hover:bg-gray-100 cursor-pointer">Cereals</button>
+        <button type="button" data-category="Baby Care" class="cat-pill px-3.5 py-1.5 rounded-full text-[#475569] hover:bg-gray-100 cursor-pointer">Baby Care</button>
+      </div>
+    </div>
+
+    <!-- Products Table -->
+    <div class="bg-white border border-gray-200 rounded-xl overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+            <tr class="border-b border-gray-200 bg-[#F9FAFB] text-[11px] font-bold uppercase tracking-wider text-[#475569]">
+            <th class="py-3.5 px-5">PRODUCT</th>
+            <th class="py-3.5 px-4">CATEGORY</th>
+            <th class="py-3.5 px-4">PRICE</th>
+            <th class="py-3.5 px-4">MOQ</th>
+            <th class="py-3.5 px-4">STOCK</th>
+            <th class="py-3.5 px-4">STATUS</th>
+            <th class="py-3.5 px-5 text-right">ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="products-table-body" class="divide-y divide-gray-100 text-xs">
+        </tbody>
+      </table>
+    </div>
+    <!-- Pagination Bar (Matches Bottom of Table Card) -->
+    <div class="bg-white border-x border-b border-gray-200 rounded-b-xl px-5 py-3.5 -mt-1 flex flex-wrap justify-between items-center gap-4 text-xs text-[#475569]">
+      <p id="pagination-info">Showing <strong class="text-[#111827]">1</strong> to <strong class="text-[#111827]">6</strong> of <strong class="text-[#111827]">6</strong> products</p>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="prev-page-btn" disabled class="px-3.5 py-1.5 rounded-lg border border-gray-200 text-gray-400 bg-gray-50 cursor-not-allowed">
+          Previous
+        </button>
+        <button type="button" class="px-3 py-1.5 rounded-lg bg-[#1D4ED8] text-white font-semibold">
+          1
+        </button>
+        <button type="button" id="next-page-btn" disabled class="px-3.5 py-1.5 rounded-lg border border-gray-200 text-gray-400 bg-gray-50 cursor-not-allowed">
+          Next
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Footer -->
+  <footer class="bg-white w-full border-t border-gray-200 mt-12">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-16 py-5 flex flex-wrap justify-between items-center gap-4 text-xs text-[#475569]">
+      <p>&copy; 2026 MarketLink Jakande Market, Lagos. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-[#111827] transition">Terms &amp; Conditions</a>
+        <a href="#" class="hover:text-[#111827] transition">Help &amp; Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

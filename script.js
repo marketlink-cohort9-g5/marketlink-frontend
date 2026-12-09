@@ -106,9 +106,7 @@ if (loginForm) {
     window.location.href = "./wholesaler dashboard.html";
   });
 }
-// =========================================================
 // 6. FORGOT PASSWORD / RESET PIN 4-STEP OVERLAY (login.html)
-// =========================================================
 const forgotPasswordBtn = document.getElementById("forgot-password-btn");
 
 if (forgotPasswordBtn) {
@@ -347,9 +345,7 @@ if (businessForm) {
   });
   
 }
-// ==========================================
 // 3. PICKUP & DELIVERY PAGE CODE (Step 4 of 4)
-// ==========================================
 const pickupDeliveryForm = document.getElementById("pickup-delivery-form");
 
 if (pickupDeliveryForm) {
@@ -391,9 +387,7 @@ if (pickupDeliveryForm) {
     window.location.href = "./capstone/verified-wholesaler/verified wholesaler.html";
   });
 }
-// ==========================================
 // 4. WHOLESALER VERIFICATION STATUS & MODAL
-// ==========================================
 const resubmitBtn = document.getElementById("resubmit-btn");
 
 if (resubmitBtn) {
@@ -574,4 +568,221 @@ if (openOrdersToggle) {
       window.location.href = "./logout.html";
     });
   }
+}
+// =========================================================
+// 7. YOUR PRODUCTS PAGE (products.html)
+// =========================================================
+const productsTableBody = document.getElementById("products-table-body");
+
+if (productsTableBody) {
+  const closeBannerBtn = document.getElementById("close-published-banner");
+  const publishedBanner = document.getElementById("published-banner");
+  const searchInput = document.getElementById("product-search-input");
+  const statusSelect = document.getElementById("status-filter-select");
+  const categoryPills = document.querySelectorAll(".cat-pill");
+  const addNewProductBtn = document.getElementById("add-new-product-btn");
+
+  let selectedCategory = "ALL";
+
+  // 1. Load any new products saved from verified wholesaler.html
+  const savedCustomProducts = JSON.parse(localStorage.getItem("marketlinkCustomProducts")) || [];
+
+  // 2. Combine custom products + default products
+  let wholesalerProducts = [
+    ...savedCustomProducts,
+    {
+      id: 1,
+      image: "./capstone/verified-wholesaler/assets/originals/noodles.png",
+      name: "Indomie Instant Noodles (Hungryman Pack)",
+      brand: "Brand: Indomie",
+      category: "Noodles",
+      price: "₦18,200",
+      unit: "/ carton",
+      moq: "10 cartons",
+      stock: "120 cartons",
+      status: "In Stock",
+    },
+    {
+      id: 2,
+      image: "./capstone/verified-wholesaler/assets/originals/grains-rice.png",
+      name: "Golden Penny Long Grain Rice (50kg)",
+      brand: "Brand: Golden Penny",
+      category: "Grains & Rice",
+      price: "₦74,500",
+      unit: "/ bag",
+      moq: "5 bags",
+      stock: "45 bags",
+      status: "In Stock",
+    },
+    {
+      id: 3,
+      image: "./capstone/verified-wholesaler/assets/originals/beverages.png",
+      name: "Coca-Cola 50cl (Pack of 12)",
+      brand: "Brand: Coca-Cola",
+      category: "Beverages",
+      price: "₦4,200",
+      unit: "/ pack",
+      moq: "20 packs",
+      stock: "200 packs",
+      status: "In Stock",
+    },
+    {
+      id: 4,
+      image: "./capstone/verified-wholesaler/assets/originals/detergent.png",
+      name: "Ariel Washing Powder (900g x 12)",
+      brand: "Brand: Ariel",
+      category: "Detergent",
+      price: "₦26,800",
+      unit: "/ carton",
+      moq: "5 cartons",
+      stock: "4 cartons",
+      status: "Low Stock",
+    },
+    {
+      id: 5,
+      image: "./capstone/verified-wholesaler/assets/originals/cereals.png",
+      name: "Kellogg's Corn Flakes (300g x 12)",
+      brand: "Brand: Kellogg's",
+      category: "Cereals",
+      price: "₦31,000",
+      unit: "/ carton",
+      moq: "4 cartons",
+      stock: "30 cartons",
+      status: "In Stock",
+    },
+    {
+      id: 6,
+      image: "./capstone/verified-wholesaler/assets/originals/baby-care.png",
+      name: "Peak Evaporated Milk (160g x 24)",
+      brand: "Brand: Peak",
+      category: "Beverages",
+      price: "₦24,500",
+      unit: "/ carton",
+      moq: "5 cartons",
+      stock: "0 cartons",
+      status: "Draft",
+    },
+  ];
+
+  // Dismiss banner
+  if (closeBannerBtn && publishedBanner) {
+    closeBannerBtn.addEventListener("click", () => {
+      publishedBanner.style.display = "none";
+    });
+  }
+
+  // Update summary stat cards
+  function updateProductStats() {
+    const totalEl = document.getElementById("stat-total");
+    const inStockEl = document.getElementById("stat-instock");
+    const draftsEl = document.getElementById("stat-drafts");
+
+    const draftsCount = wholesalerProducts.filter((p) => p.status === "Draft").length;
+    const inStockCount = wholesalerProducts.filter((p) => p.status !== "Draft").length;
+
+    if (totalEl) totalEl.textContent = wholesalerProducts.length;
+    if (inStockEl) inStockEl.textContent = inStockCount;
+    if (draftsEl) draftsEl.textContent = draftsCount;
+  }
+
+  // Render rows into table
+  function renderProductsTable() {
+    const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
+    const statusFilter = statusSelect ? statusSelect.value : "ALL";
+
+    const filtered = wholesalerProducts.filter((item) => {
+      const matchesSearch =
+        item.name.toLowerCase().includes(query) || item.brand.toLowerCase().includes(query);
+      const matchesCategory = selectedCategory === "ALL" || item.category === selectedCategory;
+      const matchesStatus = statusFilter === "ALL" || item.status === statusFilter;
+      return matchesSearch && matchesCategory && matchesStatus;
+    });
+
+    productsTableBody.innerHTML = filtered
+      .map((item) => {
+        let badgeStyle = "bg-[#DCFCE7] text-[#15803D]";
+        if (item.status === "Low Stock") badgeStyle = "bg-[#FEF3C7] text-[#B45309]";
+        if (item.status === "Draft") badgeStyle = "bg-gray-100 text-[#475569]";
+
+        const publishBtn =
+          item.status === "Draft"
+            ? `<button type="button" onclick="publishDraftProduct(${item.id})" class="bg-[#F59E0B] hover:bg-[#D97706] text-white text-[11px] font-semibold px-2.5 py-1 rounded mr-2 cursor-pointer">Publish</button>`
+            : "";
+
+        return `
+          <tr class="hover:bg-gray-50 transition">
+            <td class="py-4 px-5">
+              <div class="flex items-center gap-3">
+                <img src="${item.image}" alt="${item.name}" class="w-10 h-10 rounded-lg border border-gray-200 object-cover shrink-0 bg-gray-50">
+                <div>
+                  <p class="font-bold text-[#111827]">${item.name}</p>
+                  <p class="text-[11px] text-[#475569]">${item.brand}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-4 px-4 text-[#475569]">${item.category}</td>
+            <td class="py-4 px-4">
+              <span class="font-bold text-[#111827]">${item.price}</span>
+              <span class="text-[11px] text-[#475569]">${item.unit}</span>
+            </td>
+            <td class="py-4 px-4 text-[#475569]">${item.moq}</td>
+            <td class="py-4 px-4 text-[#475569]">${item.stock}</td>
+            <td class="py-4 px-4">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${badgeStyle}">
+                &bull; ${item.status}
+              </span>
+            </td>
+            <td class="py-4 px-5 text-right whitespace-nowrap">
+              ${publishBtn}
+              <button type="button" onclick="alert('Editing: ${item.name}')" class="text-[#1D4ED8] font-semibold hover:underline mr-3 cursor-pointer">Edit</button>
+              <button type="button" onclick="deleteProductRow(${item.id})" class="text-[#DC2626] font-semibold hover:underline cursor-pointer">Delete</button>
+            </td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    updateProductStats();
+  }
+
+  window.publishDraftProduct = function (id) {
+    const product = wholesalerProducts.find((p) => p.id === id);
+    if (product) {
+      product.status = "In Stock";
+      product.stock = "25 cartons";
+      if (publishedBanner) publishedBanner.style.display = "flex";
+      renderProductsTable();
+    }
+  };
+
+  window.deleteProductRow = function (id) {
+    wholesalerProducts = wholesalerProducts.filter((p) => p.id !== id);
+    localStorage.setItem("marketlinkCustomProducts", JSON.stringify(wholesalerProducts.filter((p) => p.id > 100)));
+    renderProductsTable();
+  };
+
+  if (searchInput) searchInput.addEventListener("input", renderProductsTable);
+  if (statusSelect) statusSelect.addEventListener("change", renderProductsTable);
+
+  categoryPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      categoryPills.forEach((p) => {
+        p.classList.remove("bg-[#1D4ED8]", "text-white", "font-semibold");
+        p.classList.add("text-[#475569]");
+      });
+      pill.classList.add("bg-[#1D4ED8]", "text-white", "font-semibold");
+      pill.classList.remove("text-[#475569]");
+
+      selectedCategory = pill.dataset.category;
+      renderProductsTable();
+    });
+  });
+
+  if (addNewProductBtn) {
+    addNewProductBtn.addEventListener("click", () => {
+      window.location.href = "./capstone/verified-wholesaler/verified%20wholesaler.html";
+    });
+  }
+
+  renderProductsTable();
 }
